@@ -50,23 +50,45 @@ system RAM and is much slower.
   ```
 
 - **Memory and idle shutdown** are set on the Windows side in
-  `%UserProfile%\.wslconfig`. Example used on the node:
+  `%UserProfile%\.wslconfig` of the **Windows account WSL runs under**. That is
+  not necessarily the account of an open PowerShell window: on the node, an
+  edit to another account's copy had no effect. After editing, check with
+  `free -h` that Linux sees the new size. Configuration used on the node
+  (64 GB RAM):
 
   ```ini
   [wsl2]
-  memory=13GB
+  memory=56GB
   swap=16GB
   networkingMode=mirrored
+  # keep at most one WSL crash dump (each can be several GB)
+  maxCrashDumpCount=1
+
+  [experimental]
+  autoMemoryReclaim=gradual
 
   [general]
   instanceIdleTimeout=-1
   ```
 
-  `memory` caps the RAM WSL can use; leave enough for Windows.
+  `memory` is a ceiling, not a reservation; leave enough for Windows and its
+  applications (about 8 GB here; 3 GB on the earlier 16 GB machine was too
+  tight). Linux keeps spare memory as file cache, which WSL returns to Windows
+  only slowly; `autoMemoryReclaim=gradual` makes it hand that back over time.
   `instanceIdleTimeout=-1` keeps WSL (and the Ollama service) running when no
   terminal is open. With `networkingMode=mirrored`, a port bound to
   `127.0.0.1` in WSL is also reachable at `localhost` on Windows, but not from
   the network. Run `wsl --shutdown` in Windows after editing this file.
+
+- **Checking memory from WSL.** WSL cannot read the modules' details (part
+  number, configured speed); check those on Windows, e.g.
+  `Get-CimInstance Win32_PhysicalMemory | Format-Table PartNumber,Speed,ConfiguredClockSpeed`.
+  From Linux, a STREAM-style bandwidth test and a pattern write/verify test are
+  possible. On the node after the 64 GB DDR5-6400 upgrade: copy 78 GB/s and
+  triad 62 GB/s with 10 threads (theoretical dual-channel peak 102.4 GB/s), and
+  0 mismatches over 40 GiB with five patterns. This covers only the memory WSL
+  can reach; for all of it, run Windows Memory Diagnostic (`mdsched.exe`) or
+  MemTest86.
 
 - **sudo needs a real terminal.** A command that asks for a password cannot be
   run by an agent or through a non-interactive shell. Run installs yourself in a

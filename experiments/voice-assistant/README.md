@@ -32,7 +32,10 @@ conversation logs. Ollama's own logging is controlled by its administrator.
 These are starting resource choices, not measured latency guarantees. Context
 is limited to 4096 tokens, and answers to 256 generated tokens. Long responses
 can end at that generation limit. Do not use the 27B model with the current
-WSL RAM constraint for this first iteration.
+WSL RAM constraint for this first iteration. (Since the upgrade to 64 GB RAM,
+memory is no longer the limit, but the 27B model takes over a minute per
+answer, too slow for conversation; `qwen3.5:4b` answered best among the fast
+models in a short check.)
 
 ## Setup (manual; these commands install or download things)
 
@@ -223,3 +226,15 @@ belong in the prototype commit. No Windows/WSL configuration was changed.
 - If the microphone freezes WSL audio again with another device, check the
   device firmware first. A Windows-side capture bridge was built and then
   removed once the firmware update made it unnecessary.
+
+### Microphone is intermittent (2026-10-29)
+
+After the firmware update, the WSLg microphone froze the audio server again
+twice, both times at the first capture within about a minute of WSL starting
+(once from the voice assistant, once from a bounded 3 s test). The successful
+captures and the user-confirmed loop happened with WSL running for about
+10 minutes or more. Whether waiting after start-up, or setting the microphone
+to 44.1 kHz in Windows, avoids the freeze was not tested further. Treat the
+microphone path as **intermittent**: if the audio check reports a frozen audio
+server, restart WSL (`wsl --shutdown`) and wait a few minutes before speaking,
+or use `--text` for typed questions with spoken answers.

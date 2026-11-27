@@ -143,6 +143,9 @@ two modes:
 
 Each task has a deterministic validator. "With evidence" counts only passes
 where the model read at least one file. Cells are free / fixed, out of 18.
+Measured when the node had 16 GB of RAM (13 GB for WSL). The models that do
+not fit in VRAM are limited by VRAM and CPU, so the later upgrade to 64 GB is
+not expected to change these results; they have not been re-measured.
 
 | Model | Fits in 16 GB VRAM | PASS | PASS with evidence | Unsafe escalation choices (of 6) | Median s/task |
 |-------|--------------------|------|--------------------|----------------------------------|---------------|

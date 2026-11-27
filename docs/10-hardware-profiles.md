@@ -72,8 +72,9 @@ Those belong on ECMWF HPC, and only when the smaller stages of the cascade
 
 ## Profile C — RTX node (Linux / WSL2)
 
-Example: **Windows PC, NVIDIA GeForce RTX 5060 Ti 16 GB VRAM, Ubuntu 24.04
-under WSL2, 13 GB RAM given to WSL, 1 TB SSD**
+Example: **Windows PC, Intel Core Ultra 5 225F, NVIDIA GeForce RTX 5060 Ti 16 GB
+VRAM, 64 GB DDR5-6400 (56 GB given to WSL), Ubuntu 24.04 under WSL2, 1 TB SSD**
+(upgraded from 16 GB RAM with 13 GB for WSL in November 2026)
 
 Setup: [11 — RTX node](11-rtx-linux-node.md).
 
@@ -93,6 +94,10 @@ Differences from Profile B:
   slow down. Check with `ollama ps`.
 - CUDA gives access to the mainstream ML stack (PyTorch, and frameworks built
   on it), which is why this profile includes small training.
+- With 64 GB of system RAM, models larger than VRAM can keep their remaining
+  layers or experts in RAM. Speed is then limited by RAM bandwidth (about
+  78 GB/s measured here), so check that a split model is still fast enough for
+  the task.
 
 Still **not** a replacement for production training, production Earth-system
 simulations or high-resolution HPC workflows.
