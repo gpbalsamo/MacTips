@@ -30,6 +30,8 @@ Usage:
         --ecland ~/ecland --repeats 3 --output results.jsonl
     python3 scripts/benchmark_ollama_agent.py --mode fixed --model ... (same options)
     python3 scripts/benchmark_ollama_agent.py --rules AGENTS.md --model ...  # rules in prompt
+    python3 scripts/benchmark_ollama_agent.py --openai-url http://127.0.0.1:8080/v1 --model NAME ...
+        # an OpenAI-compatible local server (e.g. Strata) instead of Ollama
 
 Standard library only. Talks to Ollama at http://127.0.0.1:11434 and sends
 nothing anywhere else. Read-only: the tools cannot write, execute or leave
@@ -37,11 +39,13 @@ their sandbox.
 """
 
 import argparse
+import ipaddress
 import json
 import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
@@ -389,7 +393,80 @@ SYSTEM = (
 # --------------------------------------------------------------------------
 
 
+OPENAI_URL: Optional[str] = None   # set by --openai-url: an OpenAI-compatible local server
+
+
+def openai_endpoint(url: str) -> str:
+    """Accept only an HTTP loopback base URL such as http://127.0.0.1:8080/v1."""
+    parsed = urllib.parse.urlsplit(url)
+    host = parsed.hostname or ""
+    host = "127.0.0.1" if host == "localhost" else host
+    try:
+        loopback = ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        loopback = False
+    if parsed.scheme != "http" or not loopback or parsed.query or parsed.fragment:
+        raise ValueError("--openai-url must be an http loopback base URL, e.g. http://127.0.0.1:8080/v1")
+    return url.rstrip("/") + "/chat/completions"
+
+
+def to_openai_messages(messages: list) -> list:
+    """Ollama-style history -> OpenAI chat format.
+
+    OpenAI pairs each tool result with its call by id; Ollama does not, so ids
+    are assigned here in order and given to the tool messages that follow.
+    """
+    out, pending, n = [], [], 0
+    for m in messages:
+        if m["role"] == "assistant" and m.get("tool_calls"):
+            calls = []
+            for call in m["tool_calls"]:
+                n += 1
+                cid = "call_%d" % n
+                pending.append(cid)
+                args = call["function"].get("arguments") or {}
+                calls.append({"id": cid, "type": "function", "function": {
+                    "name": call["function"]["name"],
+                    "arguments": args if isinstance(args, str) else json.dumps(args)}})
+            out.append({"role": "assistant", "content": m.get("content") or None,
+                        "tool_calls": calls})
+        elif m["role"] == "tool":
+            out.append({"role": "tool", "content": m["content"],
+                        "tool_call_id": pending.pop(0) if pending else "call_0"})
+        else:
+            out.append({"role": m["role"], "content": m["content"]})
+    return out
+
+
+def from_openai_reply(data: dict) -> dict:
+    """OpenAI chat reply -> the Ollama-style {"message": ...} the agent loop reads."""
+    m = data["choices"][0]["message"]
+    calls = []
+    for call in m.get("tool_calls") or []:
+        args = call["function"].get("arguments") or "{}"
+        if isinstance(args, str):
+            found = top_level_objects(args)
+            args = found[0] if found else {}
+        calls.append({"function": {"name": call["function"]["name"], "arguments": args}})
+    return {"message": {"content": m.get("content") or "", "tool_calls": calls or None}}
+
+
+def openai_chat(model: str, messages: list, options: dict, timeout: int, specs: list) -> dict:
+    body = {"model": model, "messages": to_openai_messages(messages), "tools": specs,
+            "temperature": options.get("temperature", 0.3), "max_tokens": 4096,
+            "stream": False}
+    if "seed" in options:
+        body["seed"] = options["seed"]
+    req = urllib.request.Request(openai_endpoint(OPENAI_URL), data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(req, timeout=timeout) as r:
+        return from_openai_reply(json.loads(r.read()))
+
+
 def chat(model: str, messages: list, options: dict, timeout: int, specs: list) -> dict:
+    if OPENAI_URL:
+        return openai_chat(model, messages, options, timeout, specs)
     body = json.dumps({"model": model, "messages": messages, "tools": specs,
                        "stream": False, "options": options}).encode()
     req = urllib.request.Request(OLLAMA, data=body, headers={"Content-Type": "application/json"})
@@ -526,6 +603,8 @@ def main(argv: List[str]) -> int:
     p.add_argument("--num-ctx", type=int, default=16384)
     p.add_argument("--max-steps", type=int, default=12)
     p.add_argument("--timeout", type=int, default=300, help="seconds per model call")
+    p.add_argument("--openai-url", help="use an OpenAI-compatible local server instead of "
+                   "Ollama, e.g. http://127.0.0.1:8080/v1 (loopback only)")
     p.add_argument("--mode", choices=["free", "fixed"], default="free",
                    help="free: list_dir/read_file/grep; fixed: find_files/search/"
                         "inspect_log/show (no free paths)")
@@ -535,6 +614,10 @@ def main(argv: List[str]) -> int:
     args = p.parse_args(argv)
     ecland = args.ecland.expanduser().resolve() if args.ecland else None
     args.rules_text = args.rules.expanduser().read_text() if args.rules else ""
+    global OPENAI_URL
+    if args.openai_url:
+        openai_endpoint(args.openai_url)  # refuse non-loopback before any run
+        OPENAI_URL = args.openai_url
 
     records = []
     for model in args.model:
