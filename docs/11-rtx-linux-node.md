@@ -224,3 +224,51 @@ Training that fits in VRAM (small models, fine-tuning, emulators on regional
 or coarse grids) is a reasonable use of this node. The rule from
 [07](07-ecland-benchmark-cascade.md) still applies: scale to HPC only when the
 smaller stages justify it.
+
+## 7. Check the GPU's PCIe link after hardware work
+
+In November 2026, after the case was opened for a RAM upgrade, the RTX 5060 Ti
+came up at **PCIe ×1** instead of ×8, with the link retransmitting data
+constantly. Windows filled its System log with `WHEA-Logger` Event 17
+("A corrected hardware error has occurred. Component: PCI Express Root Port"),
+and the PC froze under sustained heavy GPU traffic. Reseating the card's
+connections fixed it; the slot now runs at Gen 4. Nothing in Linux reported
+a problem: the link has to be checked.
+
+```bash
+nvidia-smi --query-gpu=pcie.link.gen.current,pcie.link.width.current,pcie.link.width.max --format=csv
+nvidia-smi -q | grep -E 'Replays Since Reset|Replay Number Rollovers'
+```
+
+Check under load as well as idle (the generation drops at idle to save power;
+the width should not). Healthy on the node: width **8** (`max` shows the slot's
+16), replays and rollovers staying at **0** under load. The ×1 fault showed
+thousands of replays within minutes of booting. In Windows, GPU-Z's "Bus
+Interface" shows the same (`PCIe x16 … @ x8`).
+
+Baseline on the repaired link (Gen 4 ×8), measured with PyTorch: RAM→GPU
+13.1 GB/s and GPU→RAM 14.3 GB/s with pinned memory, GPU-memory copy
+378 GB/s, FP16 matrix multiply about 49 TFLOPS; a 3-minute combined load moved
+1.1 TB over PCIe with 0 replays at 55–65 °C.
+
+## 8. Larger models through Strata
+
+With 64 GB of RAM (56 GB given to WSL), Qwen3.8 Flash-Next (125B, about 6B
+active per token) runs through [Strata](https://github.com/Niko1221/Strata),
+which keeps the model's experts in RAM and streams them to the GPU. Its
+installer works without `sudo`, checks a SHA-256 and the release signature,
+and installs into `~/.local/share/strata` (read it before running it). Used on
+the node:
+
+```bash
+strata launch --family qwen --model iq2_xs --context 32k --vision off --access local --port 8080 --no-tui
+strata launch --status
+strata launch --stop
+```
+
+The IQ2_XS build is a 68 GB download. While serving it uses about 39 GB of
+RAM and almost all of the GPU's memory, so Ollama models cannot run at the
+same time, and it listens on `127.0.0.1:8080` only. Generation ran at about
+86 tok/s on the repaired link, against 33 tok/s on the faulty ×1 link:
+streaming experts is exactly the traffic a bad PCIe link slows down. Agent
+results are in [04](04-local-llm-with-ollama.md#results-so-far-rtx-node-october-2026).
