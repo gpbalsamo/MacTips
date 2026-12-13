@@ -89,22 +89,35 @@ checkpoint have been checked. Status at the time of writing:
 
 ## 4. Benchmark framework design
 
-Reuse rather than replace: each benchmark writes one JSON line per run with a
-shared core schema, so ecLand, AI-weather and LLM results can share one
-dashboard.
+Reuse rather than replace: existing tools keep their own output, and
+`scripts/collect_results.py` maps every result onto one record format, so
+ecLand, AI-weather and LLM results can share one table and, later, one
+dashboard. One JSON object per line:
 
 ```json
-{"suite": "ecland-ctest", "case": "ifsbench_v1_EU_default_dp",
- "host": "rtxg", "date": "2026-12-13", "commit": "87021f4",
- "phase": {"init_s": null, "run_s": 99.4, "post_s": null},
- "wall_s": 99.4, "peak_rss_mb": null, "gpu_peak_mb": null,
- "cpu_util_pct": null, "io_read_mb": null, "io_write_mb": null,
- "energy_j": null, "result": "PASS", "validator": "ctest control-file compare"}
+{"suite": "ecland-ctest", "case": "ecland_ifsbench_v1_EU_default_dp",
+ "host": "rtxg", "date": "2026-12-13", "date_source": "given",
+ "config": {"commit": "87021f4", "note": "DDR5-5600 (XMP off)"},
+ "wall_s": 99.37, "result": "PASS", "metrics": {},
+ "validator": "ctest comparison with the shipped control files at the tests' own tolerances",
+ "source": "ecland_ctest_rtxg_20261213.ctest.log"}
 ```
+
+| Field | Meaning |
+|-------|---------|
+| `suite` | `ecland-ctest`, `llm-speed`, `llm-agent`; new suites add their own name |
+| `case` | test, task or prompt |
+| `config` | settings that define the run (model, mode, commit, …) |
+| `wall_s` | wall-clock seconds, or `null` |
+| `result` | `PASS`, `FAIL`, `NOT_RUN`, or `MEASURE` for a measurement with no pass/fail |
+| `metrics` | measured numbers only, e.g. `peak_rss_mb`, `cpu_util_pct`, `io_read_mb`, `io_write_mb`, `gen_tok_s`; later `gpu_peak_mb`, `energy_j`, `forecast_h_per_s` |
+| `date_source` | `given`, or `file mtime` for older files that did not record a date |
 
 - `result` always comes from a deterministic validator (ctest control files,
   reference-forecast scores, the LLM harness validators), never from a model.
-- Fields that cannot be measured stay `null`; nothing is estimated in place.
+- A value that was not measured is left out; nothing is estimated in place.
+- Figures measured for a whole run (e.g. `/usr/bin/time -v` around all of
+  ctest) go into one `(whole run)` record, not onto the individual tests.
 - GPU use is recorded from `nvidia-smi` sampling (RTXG) or `powermetrics`
   (Mac), so silent CPU fallback shows as near-zero GPU memory and utilisation.
 - For AI weather models: simulated forecast hours per wall-clock second,
@@ -118,8 +131,8 @@ Ordered by what can be done without large downloads or system-wide installs.
 
 | Phase | Work | Needs approval for |
 |-------|------|--------------------|
-| 0 | Physical baseline: ecLand reference suite timed (§6). qwen3.6:35b once its download completes | none |
-| 1 | Shared result schema + collector script turning existing JSONL and ctest logs into one table; WSL2 install script mirroring `bootstrap_mac.sh` | none |
+| 0 | **Done 2026-12-13**: ecLand reference suite timed (§6). Still open: qwen3.6:35b once its download completes | none |
+| 1 | **Done 2026-12-13** (§7): shared result format + `scripts/collect_results.py`; `scripts/bootstrap_wsl.sh` mirroring `bootstrap_mac.sh` | none |
 | 2 | Anemoi inference venv; run the smallest public checkpoint (candidate: ECMWF AIFS-Single; size to check before download) on RTXG, check GPU vs CPU fallback; time one 10-day global forecast | checkpoint download size |
 | 3 | Regional: verify Bris / Varda availability; if public, one regional forecast at the coarsest resolution first (10 km), then 5 / 2.5 km until VRAM or RAM limits | checkpoint downloads |
 | 4 | Same suites on the M3 (MPS / MLX); CUDA-vs-MPS operator coverage list; record CPU fallbacks | none |
@@ -174,4 +187,48 @@ What this shows:
   attributed to any one of them.
 
 Raw results: `~/agent_runs/benchmarks/physical/ecland_ctest_rtxg_20261213.jsonl`
-(one line per test, schema of §4).
+(records in the §4 format, generated from the ctest and `time -v` logs kept
+beside it).
+
+## 7. Phase 1: shared results and WSL2 set-up check
+
+### Collecting results
+
+```bash
+# a timed ctest run → records
+/usr/bin/time -v ctest -R '<tests>' > ctest.log 2> time.log
+python3 scripts/collect_results.py ctest ctest.log --time-log time.log \
+    --commit "$(git -C .. rev-parse --short HEAD)" --note "what was special" > ecland.jsonl
+
+# any mix of result files → one table per suite (markdown, csv or jsonl)
+python3 scripts/collect_results.py table ecland.jsonl ollama_speed_*.jsonl v6_qwen38.jsonl --strict
+```
+
+`table` recognises three inputs without changing the tools that wrote them:
+records already in the §4 format, agent runs from
+`benchmark_ollama_agent.py`, and speed records from the Ollama speed sweep.
+Unrecognised lines are listed on stderr, and `--strict` makes them an error,
+so nothing is dropped silently. Tests: `python3 -m unittest
+scripts/test_collect_results.py`.
+
+On RTXG the existing results (ecLand suite, the 2026-12-05 speed sweep, agent
+runs v4–v7) give 495 records, 0 unrecognised. The agent table agrees with
+[04](04-local-llm-with-ollama.md) once the task count is allowed for: the
+v6/v7 runs include the later seventh task (`routine_action`), so for example
+qwen3.8:27b shows 20/21 per mode here and 17 of 18 per mode in doc 04,
+whose tables leave that task out (it scored 3/3 on it).
+
+### Checking a WSL2 node
+
+```bash
+./scripts/bootstrap_wsl.sh            # read-only; exit 1 if a required item is missing
+./scripts/bootstrap_wsl.sh --install  # shows the apt-get command, asks, then runs it
+```
+
+It checks WSL itself, systemd, mirrored networking, `HWLOC_COMPONENTS=-gl`,
+the GPU and its PCIe link width, the apt packages of
+[11](11-rtx-linux-node.md) §3 and whether Ollama listens on loopback only.
+It installs apt packages only, after a typed `yes`, and never edits
+`.wslconfig`, `/etc/wsl.conf`, shell start-up files, drivers or Ollama: those
+are reported with the fix. On RTXG every item passes.
+
