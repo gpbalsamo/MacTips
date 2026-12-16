@@ -43,7 +43,7 @@ Each level is useful on its own.
 | **Scientific workstation** | A Mac that builds and runs scientific software | [01 setup](docs/01-mac-scientific-setup.md), [02 Python](docs/02-python-and-science-stack.md), [03 ecLand](docs/03-ecland-on-apple-silicon.md) |
 | **Local AI workstation** | Local inference and frontier coding agents | [04 Ollama / MLX](docs/04-local-llm-with-ollama.md), [05 Claude & Codex](docs/05-frontier-agents-claude-codex.md) |
 | **Scientific assistant** | A local agent driving validated tools, escalating when stuck | [06 architecture](docs/06-hybrid-scientific-assistant.md), [07 benchmark cascade](docs/07-ecland-benchmark-cascade.md), [08 specialisation](docs/08-frontier-assisted-specialisation.md) |
-| **Earth-system AI workstation** | Physical models, AI weather models and local LLMs benchmarked on one schema | [12 audit and roadmap](docs/12-scientific-ai-workstation-plan.md) |
+| **Earth-system AI workstation** | Physical models, AI weather models and local LLMs benchmarked on one schema | [12 audit and roadmap](docs/12-scientific-ai-workstation-plan.md), [13 RTX GPU tests, network and autostart](docs/13-rtxg-network-and-autostart.md) |
 
 The ecLand ladder runs from cheap to expensive: build + `ctest` → one
 [PLUMBER2](https://github.com/gpbalsamo/plumber2-ecland) site → LIAISE smoke test
