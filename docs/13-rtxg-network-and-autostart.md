@@ -7,7 +7,7 @@ section ends with how to recover.
 
 > **Status:** everything here was measured or changed on one machine
 > (Windows 11, WSL 3.0.5, distro `RTXG-Linux`, RTX 5060 Ti 16 GB, 56 GB RAM
-> for WSL). The autostart task was test-run while WSL was already up; it has
+> for WSL until 20:10, 60 GB after; section 5). The autostart task was test-run while WSL was already up; it has
 > **not yet been proven across a real reboot**.
 
 ## 1. PMAP-IFS GPU tests, stage 1
@@ -153,3 +153,59 @@ automatic logon.
    `wsl -d RTXG-Linux --exec /bin/true`, or `Start-ScheduledTask "Start RTXG WSL Server"`.
 3. In WSL: `systemctl status tailscaled ssh.socket`; `tailscale status`.
 4. Connect SSH clients to the `rtxg` node, port 2222, not to `rtxg-1`.
+
+## 5. Evening changes and stability check (2026-12-16, 20:10–20:35 UTC)
+
+Changes made after section 2 was written, each with its rollback:
+
+| Change | Why | Rollback |
+|---|---|---|
+| `/etc/gai.conf`: added `precedence ::ffff:0:0/96  100` (by the user, with sudo) | make getaddrinfo return IPv4 addresses first. With hindsight (section 2) the build failures were DNS forwarding timeouts, so this is a precaution, not the fix. IPv6 is still enabled | `sudo sed -i '/^precedence ::ffff:0:0\/96  100$/d' /etc/gai.conf` |
+| `.wslconfig` `memory=56GB` → `memory=60GB` (by the user, then `wsl --shutdown`) | more room for the GT4Py/nvcc CloudSC compile, which hit 56 GB (section 1) | edit `%USERPROFILE%\.wslconfig` back to `memory=56GB`, then `wsl --shutdown` with nothing running |
+| New SSH key `~/.ssh/id_ed25519_github` and a `Host github.com` block in `~/.ssh/config`; public key added on GitHub as **RTXG-Gp**, SSO-authorised for ecmwf | `git clone`/`pull` of `ecmwf/pmap-ifs` without the pending fine-grained token | delete RTXG-Gp at github.com/settings/keys; `rm ~/.ssh/id_ed25519_github*`; remove the block from `~/.ssh/config` |
+| `~/pmap-ifs` replaced by a git clone of `main` (`b7d2e2a`); the ZIP copy kept as `~/pmap-ifs-zip-20261215` | catch up with merged PRs (strict-FP fix set) | `mv ~/pmap-ifs ~/pmap-ifs-git && mv ~/pmap-ifs-zip-20261215 ~/pmap-ifs` |
+| `~/pmap-runs/gt4py_jobs/sitecustomize.py` on `PYTHONPATH` via `~/pmap-runs/gpu_env.sh`, setting GT4Py `parallel_jobs` from `GT4PY_PARALLEL_JOBS` (default 2) | GT4Py compiles with one job per core (10), which exhausted memory | remove the last line of `gpu_env.sh`; delete the directory. pmap-ifs code is unchanged |
+
+The rebuilt `main` finished at 20:25: `build OK`, `sl_kernels OK`.
+
+**Connectivity, measured after the WSL restart at 20:11:**
+
+- DNS forwarding (`tailscaled` → `10.255.255.254`) timed out **123 times
+  between 20:17 and 20:24**, while Tailscale and WSL both rewrote
+  `/etc/resolv.conf` (`resolve.conf was trampled` at 20:20, a link change
+  at 20:24), and **not once after 20:24**. Lookups fail for the first
+  ~15 minutes after a WSL start, then settle. Allow for that before
+  starting downloads, or apply the `--accept-dns=false` fix in section 2.
+- 5-minute test, 20:25–20:31, every 15 s, to `api.anthropic.com`,
+  `github.com`, `pypi.org` and `files.pythonhosted.org`:
+  - DNS: **80/80 lookups** OK, with both `getent` and Python.
+  - HTTPS: **79/80** OK; mean 0.14–0.34 s, PyPI 0.88 s.
+  - The one failure was a single PyPI request at 20:30:41 that stalled for
+    15 s after DNS had answered.
+  - A repeat of 12 PyPI requests at 20:31–20:32: 12/12 OK, 0.13–0.53 s,
+    all IPv4.
+- IPv6: every `curl -6` failed at once, as expected with no IPv6 route.
+
+**SSH.** `ssh` is enabled and active, listening on port 2222; the phone
+reached it over Tailscale during the session.
+
+**Autostart.** `Get-ScheduledTask` run from WSL (not elevated) does not show
+"Start RTXG WSL Server", so the task from section 4 could not be confirmed
+from here. Today's WSL start at 20:11 was the manual one after
+`wsl --shutdown`, not a reboot, so autostart is **still unproven**. The two
+`FIAB CA-BRIS` tasks (daily run, prefetch) are **Disabled**.
+
+**Memory headroom for Windows.** Windows sees 63.7 GB. With
+`memory=60GB`, about **3.7 GB is left for Windows when WSL is full**, which
+is tight. At 20:30 WSL used 4.1 GB and Windows had 48.8 GB free. The
+CloudSC compile at one job at a time is expected to need well under
+40 GB, so 60 GB should not be reached. If Windows becomes sluggish
+during heavy WSL work, go back to 56–58 GB.
+
+**CUDA.**
+- `nvidia-smi`: RTX 5060 Ti, driver 616.56, 16,311 MiB, **PCIe Gen 4 ×8,
+  0 replays, 0 rollovers**, which is the healthy baseline after the
+  December repair.
+- PyTorch 2.10 (cu130) in the Varda venv: device found (compute capability
+  12.0); an 8192² FP32 matmul ran at 16.0 TFLOP/s (17.7 in the longer
+  December baseline), with relative error 2.5e-6 against FP64.
