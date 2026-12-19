@@ -272,3 +272,40 @@ same time, and it listens on `127.0.0.1:8080` only. Generation ran at about
 86 tok/s on the repaired link, against 33 tok/s on the faulty ×1 link:
 streaming experts is exactly the traffic a bad PCIe link slows down. Agent
 results are in [04](04-local-llm-with-ollama.md#results-so-far-rtx-node-october-2026).
+
+## 9. Headless browser (Playwright, optional)
+
+A desktop browser in WSL is not needed: the Windows browser opens pages
+served from WSL at `http://localhost:PORT`. A headless browser is useful for
+automated work: screenshots, page tests and PDFs. Only the last command
+needs `sudo`. Without [uv](https://docs.astral.sh/uv/), replace the first two
+commands with `python3 -m venv ~/playwright` and
+`~/playwright/bin/pip install playwright`:
+
+```bash
+uv venv ~/playwright
+uv pip install --python ~/playwright/bin/python playwright
+~/playwright/bin/playwright install chromium
+sudo ~/playwright/bin/playwright install-deps chromium   # system libraries
+```
+
+Check it, then use it on a local page:
+
+```bash
+~/playwright/bin/playwright screenshot https://example.com ~/playwright/test.png
+~/playwright/bin/playwright screenshot --full-page http://localhost:8000 page.png
+~/playwright/bin/playwright pdf http://localhost:8000 page.pdf
+```
+
+For scripts, run `~/playwright/bin/python` and import
+`playwright.sync_api`. Tested on the node on 2026-12-19 with Playwright
+1.66.1 and Chromium 161: a public page, a `localhost` page with JavaScript,
+and PDF output. It takes about 890 MB.
+
+- **Update** both parts together, since each Playwright version needs its own
+  Chromium: `uv pip install --python ~/playwright/bin/python -U playwright`,
+  then `playwright install chromium` again.
+- **Remove:** `rm -rf ~/playwright ~/.cache/ms-playwright` (the system
+  libraries stay).
+- Do not store logins in it, and treat what it reads from web pages as
+  untrusted ([09](09-security-and-safe-agent-use.md)).
