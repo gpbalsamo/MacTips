@@ -533,7 +533,7 @@ Neither points to wrong numerics. Tests and reference data were not
 changed. The second is a portability gap to report to the maintainers
 (key the reference by toolchain, or add a gfortran/OpenBLAS entry).
 
-### GPU, stage 1 (in progress)
+### GPU, stage 1
 
 pmap-ifs's GPU path is documented for GH200 (`sm_90`), A100 (`sm_80`) and
 MI250X, not consumer GPUs. Stage 1 puts the CLOUDSC microphysics on the GPU
@@ -554,7 +554,13 @@ through GT4Py `gt:gpu`, which needs `nvcc` and CuPy:
   time (§12), so that result must be repeated.
 - The moist baroclinic case needs `ifs-inputs/tco079l137` (80 MB, on Atos).
 
-## 12. MPAS-Atmosphere 3 km over the CA-BRIS area (2026-12-15, in progress)
+### GPU, stage 1 results (2026-12-16 → 18)
+
+The GPU build and tests of the cloud microphysics were completed on RTXG.
+Results are in a private report, outside this public repository. No
+tolerance or reference data was changed.
+
+## 12. MPAS-Atmosphere 3 km over the CA-BRIS area (2026-12-15 → 18)
 
 MPAS-Atmosphere 8.4.2 (NCAR), regional, 3 km, covering the CA-BRIS
 footprint, same case and GFS input as WRF.
@@ -579,13 +585,88 @@ stopped cleanly, the second (gravity-wave-drag statistics) leaked memory
 while failing on every cell and was killed at 48 GB.
 
 **CPU, 8 MPI ranks:** the 30-minute test ran 100 steps without error at
-11.8 s per step (1.45× faster than real time, ~26 GB). The 6-hour run is
-in progress.
+11.8 s per step (1.45× faster than real time, ~26 GB). The 6-hour run
+finished without error: 1,200 steps at 11.64 s per step, 4 h 08 min.
+
+### MPAS at +6 h against CA-BRIS and WRF
+
+All three models on WRF's 1 km grid by nearest neighbour, 605,306 shared
+points (95 % of the WRF domain). MPAS and WRF start from GFS, CA-BRIS from
+IFS. No observations are used, so this shows how far the models differ, not
+which is better.
+
+Mean difference / RMS difference / correlation:
+
+| Field | MPAS − CA-BRIS | MPAS − WRF | WRF − CA-BRIS |
+|---|---|---|---|
+| 2 m temperature (K) | −0.04 / 1.25 / 0.982 | −0.50 / 1.23 / 0.985 | +0.46 / 1.12 / 0.988 |
+| 10 m wind speed (m/s) | +0.86 / 2.04 / 0.794 | +0.25 / 1.25 / 0.904 | +0.62 / 1.78 / 0.834 |
+| Mean sea-level pressure (hPa) | −1.06 / 1.33 / 0.947 | −0.78 / 1.21 / 0.923 | −0.28 / 0.62 / 0.967 |
+| 6 h precipitation (mm) | −0.34 / 1.32 / 0.690 | +0.05 / 0.84 / 0.873 | −0.39 / 1.29 / 0.663 |
+
+| 6 h precipitation | MPAS | WRF | CA-BRIS |
+|---|---:|---:|---:|
+| Area with ≥ 0.1 mm | 18.0 % | 20.9 % | 82.3 % |
+| Maximum | 22.7 mm | 24.4 mm | 11.3 mm |
+
+- MPAS is closer to WRF than to CA-BRIS for wind and precipitation.
+- The MPAS pressure difference is largest over high ground. The models
+  reduce pressure to sea level differently (WRF's is approximated in the
+  script), so part of it may come from the method; this was not separated.
+
+Figure and script (outside the repository):
+`~/mpas/case_ca3km/mpas_vs_bris_wrf_6h.png`, `~/mpas/plot_mpas_vs_bris_wrf.py`.
+
+### MPAS on the GPU
 
 **GPU build:** `make nvhpc CORE=atmosphere PRECISION=single OPENACC=true`
 with `-gpu=cc120` (the default `cc70,cc80` does not cover the RTX 5060 Ti),
 5 min 48 s. A first 1-rank test was killed for lack of system memory: one
 rank holding the whole domain needs ~24 GB of host RAM (5.5 GB of GPU
-memory used when it was killed), and the CPU run was holding ~26 GB. It
-will be repeated alone.
+memory used when it was killed), and the CPU run was holding ~26 GB.
+
+**GPU run, alone (2026-12-18):** 1 rank, 1 h of forecast, 200 steps, no
+errors. Peak 32 GB host RAM in use (27 GB by the model), 14.7 of 16 GB GPU
+memory, mean GPU utilisation 16 %.
+
+First hour of forecast, MPAS timers, seconds per step:
+
+| | GPU build, 1 rank | CPU, 8 ranks |
+|---|---:|---:|
+| Whole step | **29.3** | **12.9** |
+| Physics driver (CPU code in both) | 17.0 | 3.3 (6 h mean) |
+| Microphysics (CPU code in both) | 5.8 | 1.5 (6 h mean) |
+| Dynamics and transport | 1.4 + about 4.7 transfers and halo | about 6.1 (6 h mean) |
+
+On these timers the GPU build is 2.3× slower; **corrected, about 2.6×** (see
+the clock note below). MPAS 8.4.2 has
+OpenACC compute regions in the dynamics only and none in the physics, so with
+one rank all the physics runs on one CPU core (78 % of the step). The
+dynamics kernels are about 4× faster than 8 CPU cores, but data transfers
+take back that gain.
+
+At +1 h the GPU and CPU fields agree closely. RMS differences: 0.003 K (2 m
+temperature), 0.001 m/s (10 m wind components), 0.05 Pa (sea-level pressure),
+5e-6 mm (rain). Largest at a single cell: 0.31 K, 0.19 m/s and 16 Pa. No
+acceptance threshold is defined, so this is a description, not a pass.
+
+**The timers above read short.** WSL's `CLOCK_MONOTONIC` was running up to 9 %
+slow ([13 §6](13-rtxg-network-and-autostart.md), fixed 2026-12-18). By wall
+clock the GPU run took 6,514 s against 6,002 s on MPAS's timer (8.5 %), and
+the 6 h CPU run 14,901 s against 14,057 s (6 %).
+
+**CPU reference with the clock fixed** (8 ranks, nothing else running, first
+10 min of forecast, 34 steps): **12.33 s per step**; timer and wall clock
+agree (441.8 s and 442.5 s).
+
+| Same 34 steps, s per step | As reported | Corrected |
+|---|---:|---:|
+| CPU, clean run | 12.33 | 12.33 |
+| CPU, 2026-12-15 | 12.65 | about 13.4 |
+| GPU, 2026-12-18 | 29.27 | about 31.8 |
+
+Corrected values scale each run by its average clock error. The 2026-12-15
+run shared the machine with other jobs, which probably explains why it was
+slower. GPU against the clean CPU run: 31.8 / 12.33 = about 2.6×. Each
+figure is one run.
 
