@@ -8,7 +8,7 @@ section ends with how to recover.
 > **Status:** everything here was measured or changed on one machine
 > (Windows 11, WSL 3.0.5, distro `RTXG-Linux`, RTX 5060 Ti 16 GB, 56 GB RAM
 > for WSL until 20:10, 60 GB after; section 5). The autostart task was test-run while WSL was already up; it has
-> **not yet been proven across a real reboot**.
+> since been proven across a real reboot (2026-12-18, section 7).
 
 ## 1. PMAP-IFS GPU tests, stage 1
 
@@ -192,7 +192,7 @@ reached it over Tailscale during the session.
 **Autostart.** `Get-ScheduledTask` run from WSL (not elevated) does not show
 "Start RTXG WSL Server", so the task from section 4 could not be confirmed
 from here. Today's WSL start at 20:11 was the manual one after
-`wsl --shutdown`, not a reboot, so autostart is **still unproven**. The two
+`wsl --shutdown`, not a reboot, so autostart was still unproven then (proven 2026-12-18, section 7). The two
 `FIAB CA-BRIS` tasks (daily run, prefetch) are **Disabled**.
 
 **Memory headroom for Windows.** Windows sees 63.7 GB. With
@@ -209,3 +209,69 @@ during heavy WSL work, go back to 56–58 GB.
 - PyTorch 2.10 (cu130) in the Varda venv: device found (compute capability
   12.0); an 8192² FP32 matmul ran at 16.0 TFLOP/s (17.7 in the longer
   December baseline), with relative error 2.5e-6 against FP64.
+
+## 6. WSL clock running slow (2026-12-18)
+
+**Symptom.** MPAS's timers read 6 to 9 % less than the wall clock. Over one
+minute, WSL's `CLOCK_MONOTONIC`, which most programs use for timing, ran at
+0.912 of the Windows rate; `CLOCK_MONOTONIC_RAW` was correct. The log has
+about 2,200 to 2,400 `Clock change detected` entries on most days since
+2026-12-14.
+
+**Cause.** Two time syncs were fighting: Ubuntu's `systemd-timesyncd` (NTP)
+stepped the time by about 3 s every 32 s, and WSL's own sync to the Windows
+clock pulled it back by changing the clock rate (kernel `tick` 9498 instead
+of 10000).
+
+**Test.** With `systemd-timesyncd` stopped, the rate returned to 1.0000 of
+Windows within about 20 s, with a 1 ms offset and `tick` 9999.
+
+| Action | Command |
+|---|---|
+| Stop until the next WSL start | `sudo systemctl stop systemd-timesyncd` |
+| Make it permanent (**applied by the user 2026-12-18**) | `sudo systemctl disable --now systemd-timesyncd` |
+| Rollback | `sudo systemctl enable --now systemd-timesyncd` |
+
+WSL then follows the Windows clock, so Windows must be synchronised itself.
+It was not: on 2026-12-18 the Windows Time service was stopped and Windows
+was 2.37 s behind `time.windows.com`, which is why the two syncs disagreed.
+Fix, in an administrator PowerShell (**applied by the user 2026-12-18**):
+
+```powershell
+Set-Service w32time -StartupType Automatic
+Start-Service w32time
+w32tm /resync
+```
+
+`w32tm /resync` first answered "no time data was available"; the service
+synchronised by itself shortly after. Check with `w32tm /query /status`.
+Rollback (the original start type was Manual):
+`Stop-Service w32time; Set-Service w32time -StartupType Manual`.
+
+**After both changes:** Windows within 3 ms of `time.windows.com`, WSL clock
+rate 1.0000, and no clock corrections during a 7-minute MPAS run. Also
+correct after a reboot (section 7). PyTorch, 8192² FP32 matmul, timed with
+`CLOCK_MONOTONIC_RAW`: 17.1 to 17.3 TFLOP/s.
+
+**Earlier timings** on RTXG that used this clock may be too short by up to
+about 9 %, and speeds too high by as much. Elapsed times from
+`/usr/bin/time` and log timestamps follow the corrected time of day.
+
+## 7. Reboot test (2026-12-18)
+
+Windows was restarted at 23:51:16. WSL started at 23:52:09, 53 s later,
+which fits the task's start-up trigger (+45 s). The user connected over SSH
+from an iPad at 23:52:21, 65 s after Windows started.
+At 23:54 nobody had logged in to Windows yet (sign-in screen only), so WSL
+starts without a Windows login.
+
+| Check after the reboot | Result |
+|---|---|
+| `ssh.socket`, `tailscaled`, `ollama` | active, no failed units |
+| `systemd-timesyncd` | stays off |
+| Windows Time, Windows Tailscale | running, automatic |
+| WSL clock | rate 1.0000, no corrections since boot |
+| Windows clock | 0.61 s from `time.windows.com` three minutes after boot; check that it converges |
+| GPU | PCIe Gen 4 ×8, 0 replays |
+| HTTPS to Anthropic, GitHub, PyPI | all answered within 0.2 s |
+| DNS | 13 Tailscale lookup errors in the first two minutes; lookups worked when checked at 23:54 |
