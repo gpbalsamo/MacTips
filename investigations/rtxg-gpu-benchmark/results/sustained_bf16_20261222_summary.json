@@ -1,0 +1,39 @@
+{
+ "prec": "bf16",
+ "n": 8192,
+ "seconds": 180.0,
+ "tflops_first10s_median": 49.13859034361587,
+ "tflops_last60s_median": 47.72186823562795,
+ "tflops_peak_batch": 49.47128709629349,
+ "drop_pct": 2.8831150793726,
+ "first10s": {
+  "samples": 98,
+  "power_avg_w": 167.92612244897958,
+  "power_max_w": 178.75,
+  "sm_clock_avg_mhz": 2703.5510204081634,
+  "sm_clock_min_mhz": 2565.0,
+  "mem_clock_avg_mhz": 13801.0,
+  "temp_max_c": 69.0,
+  "clock_event_reasons": "0x0000000000000400"
+ },
+ "last60s": {
+  "samples": 584,
+  "power_avg_w": 179.99604452054794,
+  "power_max_w": 180.07,
+  "sm_clock_avg_mhz": 2632.7123287671234,
+  "sm_clock_min_mhz": 2632.0,
+  "mem_clock_avg_mhz": 13801.0,
+  "temp_max_c": 78.0,
+  "clock_event_reasons": "0x0000000000000400"
+ },
+ "whole": {
+  "samples": 1753,
+  "power_avg_w": 179.32377638334285,
+  "power_max_w": 181.08,
+  "sm_clock_avg_mhz": 2650.6069594980036,
+  "sm_clock_min_mhz": 2565.0,
+  "mem_clock_avg_mhz": 13801.0,
+  "temp_max_c": 78.0,
+  "clock_event_reasons": "0x0000000000000400"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "whole": {
+  "samples": 590,
+  "power_avg_w": 178.44805084745764,
+  "power_max_w": 180.55,
+  "sm_clock_avg_mhz": 2400.3694915254237,
+  "sm_clock_min_mhz": 180.0,
+  "mem_clock_avg_mhz": 13778.294915254237,
+  "temp_max_c": 78.0,
+  "clock_event_reasons": "0x0000000000000004|0x0000000000000400"
+ },
+ "first10s": {
+  "samples": 98,
+  "power_avg_w": 170.67765306122448,
+  "power_max_w": 180.55,
+  "sm_clock_avg_mhz": 2418.7551020408164,
+  "sm_clock_min_mhz": 180.0,
+  "mem_clock_avg_mhz": 13664.30612244898,
+  "temp_max_c": 73.0,
+  "clock_event_reasons": "0x0000000000000004|0x0000000000000400"
+ },
+ "last30s": {
+  "samples": 292,
+  "power_avg_w": 179.9960273972603,
+  "power_max_w": 180.01,
+  "sm_clock_avg_mhz": 2390.082191780822,
+  "sm_clock_min_mhz": 2385.0,
+  "mem_clock_avg_mhz": 13801.0,
+  "temp_max_c": 78.0,
+  "clock_event_reasons": "0x0000000000000400"
+ },
+ "fan_pct_last": "83",
+ "tflops_median": 508.18,
+ "tflops_best_batch": 515.56
+}

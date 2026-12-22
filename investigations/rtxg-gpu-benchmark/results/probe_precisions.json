@@ -1,0 +1,95 @@
+{
+ "torch": "2.14.0+cu130",
+ "cuda": "13.0",
+ "cublas": null,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "cc": [
+  12,
+  0
+ ],
+ "probes": {
+  "fp64": {
+   "ok": true,
+   "kernels": [
+    "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#6}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#6}::operator()() const::{lambda(double)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+    "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x64_16x4_nn_align1>(cutlass_80_tensorop_d884gemm_32x64_16x4_nn_align1::Params)"
+   ],
+   "rel_err_vs_fp32": 3.345600134707638e-07
+  },
+  "fp32_noTF32": {
+   "ok": true,
+   "kernels": [
+    "Memset (Device)",
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_nn_align1>(cutlass_80_simt_sgemm_128x64_8x5_nn_align1::Params)"
+   ],
+   "rel_err_vs_fp32": 0.0
+  },
+  "tf32": {
+   "ok": true,
+   "kernels": [
+    "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align4>(cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align4::Params)"
+   ],
+   "rel_err_vs_fp32": 0.000294072728138417
+  },
+  "fp16": {
+   "ok": true,
+   "kernels": [
+    "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_nn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_64x64_32x6_nn_align8::Params)"
+   ],
+   "rel_err_vs_fp32": 0.00035998941166326404
+  },
+  "bf16": {
+   "ok": true,
+   "kernels": [
+    "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8::Params)"
+   ],
+   "rel_err_vs_fp32": 0.00288001773878932
+  },
+  "int8": {
+   "ok": true,
+   "kernels": [
+    "void cutlass::Kernel2<cutlass_80_tensorop_i16832gemm_s8_128x128_64x6_tn_align16>(cutlass_80_tensorop_i16832gemm_s8_128x128_64x6_tn_align16::Params)"
+   ],
+   "rel_err_vs_fp32": 0.0
+  },
+  "fp8_e4m3_tensorwise": {
+   "ok": true,
+   "kernels": [
+    "nvjet_sm120_qqtst_mma_128x64x64_8_64x32x64_tmaAB_bz_TNNN"
+   ],
+   "rel_err_vs_fp32": 0.03755863010883331
+  },
+  "nvfp4_blockscaled": {
+   "ok": true,
+   "kernels": [
+    "cutlass3x_sm120_bstensorop_s16864gemm_block_scaled_ue4m3xe2m1_ue4m3xe2m1_f32_bf16_bf16_128x128x256_1x1x1_0_tnn_align32_o_vs16_bias_bf16_relu"
+   ],
+   "rel_err_vs_fp32": 0.0016614883206784725
+  },
+  "mxfp4_blockscaled": {
+   "ok": false,
+   "error": "RuntimeError: Invalid scaling configuration."
+  },
+  "sparse24_fp16": {
+   "ok": true,
+   "kernels": [
+    "sm80_xmma_sparse_gemm_f16f16_f16f32_f32_tt_t_tilesize128x128x64_stage3_warpsize2x2x1_sptensor16x8x32_execute_kernel_5x_cusparselt"
+   ],
+   "rel_err_vs_fp32": 0.00020750852127093822
+  },
+  "sparse24_bf16": {
+   "ok": true,
+   "kernels": [
+    "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tt_t_tilesize128x128x64_stage3_warpsize2x2x1_sptensor16x8x32_execute_kernel_5x_cusparselt"
+   ],
+   "rel_err_vs_fp32": 0.0016608405858278275
+  },
+  "sparse24_fp8_cslt": {
+   "ok": true,
+   "kernels": [
+    "cutlass3x_sm120_sptensorop_s16864spgemm_e4m3_e4m3_f32_bf16_bf16_128x128x256_1x1x1_0_tnt_align32_bias_bf16_threshold_relu_valpha_vbeta"
+   ],
+   "rel_err_vs_fp32": 0.0016604826087132096
+  }
+ }
+}
