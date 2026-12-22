@@ -1,0 +1,2 @@
+cutlass3x_sm120_bssptensorop_s168128spgemm_block_scaled_ue4m3xe2m1_ue4m3xe2m1_f32_bf16_bf16_128x128x256_1x1x1_0_tnt_align64_o_vs32_bias_bf16_threshold_relu
+     64 OMMA.SF.SP.168128.F32.E2M1.E2M1.UE4M3.4X

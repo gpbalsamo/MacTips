@@ -1,0 +1,7 @@
+model,prompt_tokens,prefill_tok_s_median,gen_tok_s_median,ttft_s_median,gpu_mem_used_max_mib,on_gpu_pct,power_avg_w
+qwen3.5:4b,2848,5060,101.9,0.56,4754,100.0,114
+qwen3.5:9b,2848,3159,65.8,0.9,7368,100.0,128
+qwen2.5-coder:14b,2865,1886,41.1,1.52,10834,100.0,140
+gpt-oss:20b,2897,5289,89.7,0.55,13276,100.0,126
+qwen3-coder:30b,2844,1134,35.3,2.51,15036,98.6,50
+qwen3.8:27b,2848,450,14.3,6.33,15224,77.2,52

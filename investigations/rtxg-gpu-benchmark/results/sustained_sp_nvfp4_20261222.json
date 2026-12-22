@@ -1,0 +1,1 @@
+{"lib":"cuSPARSELt","version":801,"prec":"fp4_sparse24","M":8192,"N":8192,"K":8192,"iters":4000,"prune_valid":1,"alg_config":1,"alg_config_max":2,"ms_best":2.13264,"ms_median":2.16363,"tflops_effective_best":515.56,"tflops_effective_median":508.18,"rel_err":-1,"wall_t0":1797915524.900,"wall_t1":1797915585.396}

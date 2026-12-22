@@ -1,0 +1,3 @@
+build/
+# raw benchmark records are part of the deliverable (repo root ignores *.jsonl)
+!results/*.jsonl
