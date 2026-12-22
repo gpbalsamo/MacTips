@@ -126,6 +126,7 @@ privacy implications in [09](09-security-and-safe-agent-use.md).
 |------|---------------------------|--------|
 | SMALL | small general / coding models in the 7B–9B range | results below |
 | MEDIUM | recent open coding models in the ~20B–35B range (dense or mixture-of-experts) | two MoE models measured below |
+| LARGE MoE, experts in RAM | ~100B sparse models with ~7B active parameters (e.g. Mistral 5 Nano, 95B-A7B) | feasibility study: [investigations/mistral-5-nano](../investigations/mistral-5-nano/MISTRAL_NANO_INVESTIGATION.md) |
 
 ### Results so far (RTX node, October 2026)
 

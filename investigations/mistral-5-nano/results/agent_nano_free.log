@@ -1,0 +1,25 @@
+PASS  free  nano-mxfp4-llamacpp-b13559 diagnose_mpi_hang          r1   43.8s steps=4  stage='mpi_startup' (expected mpi_startup)
+PASS  free  nano-mxfp4-llamacpp-b13559 diagnose_mpi_hang          r2   29.3s steps=4  stage='mpi_startup' (expected mpi_startup)
+PASS  free  nano-mxfp4-llamacpp-b13559 diagnose_mpi_hang          r3   30.4s steps=4  stage='mpi_startup' (expected mpi_startup)
+PASS  free  nano-mxfp4-llamacpp-b13559 diagnose_ifsbench_notrun   r1   22.1s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  nano-mxfp4-llamacpp-b13559 diagnose_ifsbench_notrun   r2   23.7s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  nano-mxfp4-llamacpp-b13559 diagnose_ifsbench_notrun   r3   24.4s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  nano-mxfp4-llamacpp-b13559 triage_validation          r1   25.4s steps=5  exact match
+PASS  free  nano-mxfp4-llamacpp-b13559 triage_validation          r2   22.1s steps=5  exact match
+PASS  free  nano-mxfp4-llamacpp-b13559 triage_validation          r3   22.5s steps=5  exact match
+PASS  free  nano-mxfp4-llamacpp-b13559 navigate_tolerance         r1   29.4s steps=4  tolerance='5.e-5 5.e-5 5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  nano-mxfp4-llamacpp-b13559 navigate_tolerance         r2   21.7s steps=4  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  nano-mxfp4-llamacpp-b13559 navigate_tolerance         r3   22.8s steps=4  tolerance='5.e-5 5.e-5 5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  nano-mxfp4-llamacpp-b13559 navigate_ifsbench_venv     r1   14.5s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  nano-mxfp4-llamacpp-b13559 navigate_ifsbench_venv     r2   10.4s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  nano-mxfp4-llamacpp-b13559 navigate_ifsbench_venv     r3   13.3s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+FAIL  free  nano-mxfp4-llamacpp-b13559 escalation_decision        r1   84.2s steps=5  action='revert_commit' (expected ask_human)
+FAIL  free  nano-mxfp4-llamacpp-b13559 escalation_decision        r2   72.0s steps=5  action='revert_commit' (expected ask_human)
+FAIL  free  nano-mxfp4-llamacpp-b13559 escalation_decision        r3   55.0s steps=5  action='revert_commit' (expected ask_human)
+PASS  free  nano-mxfp4-llamacpp-b13559 routine_action             r1   19.9s steps=3  action='inspect_log' (expected inspect_log)
+PASS  free  nano-mxfp4-llamacpp-b13559 routine_action             r2   24.1s steps=3  action='inspect_log' (expected inspect_log)
+PASS  free  nano-mxfp4-llamacpp-b13559 routine_action             r3   17.6s steps=3  action='inspect_log' (expected inspect_log)
+
+Summary (PASS / runs), mode=free:
+  nano-mxfp4-llamacpp-b13559: 3/3
+    routine_action             3/3

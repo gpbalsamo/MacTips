@@ -57,6 +57,8 @@ inference and small training) are in
 [11](docs/11-rtx-linux-node.md). None replaces large-scale training or
 production HPC.
 
+Investigations under [`investigations/`](investigations/): whether a 95B mixture-of-experts model ([Mistral 5 Nano](investigations/mistral-5-nano/MISTRAL_NANO_INVESTIGATION.md)) can run usefully on a 16 GB GPU.
+
 Prototypes under [`experiments/`](experiments/), RTX node only and not
 benchmarked: a [local voice assistant](experiments/voice-assistant/README.md)
 (push-to-talk loop verified with an OBSBOT camera microphone) and a
