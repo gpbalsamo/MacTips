@@ -26,7 +26,9 @@ tmpl=()
 
 # GGML_CUDA_MMQ_PREC=q8: on RTX 50 the default W4A4 MXFP4 path was reported
 # to lose quality for no speed gain (abliter8-ai model card, 2026-12-19).
-export GGML_CUDA_MMQ_PREC="${GGML_CUDA_MMQ_PREC:-q8}"
+# Set GGML_CUDA_MMQ_PREC= (empty) to run llama.cpp's default MMQ precision instead.
+export GGML_CUDA_MMQ_PREC="${GGML_CUDA_MMQ_PREC-q8}"
+[[ -z "$GGML_CUDA_MMQ_PREC" ]] && unset GGML_CUDA_MMQ_PREC
 export LD_LIBRARY_PATH="$bin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "$bin/llama-server" -m "$model" --host 127.0.0.1 --port "$port" \
   -c "$ctx" -ngl 99 -cmoe --moe-cache-fit -fa on \

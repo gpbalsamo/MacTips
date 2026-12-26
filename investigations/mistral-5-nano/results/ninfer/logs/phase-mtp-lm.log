@@ -1,0 +1,28 @@
+13:36:56 [ninfer-cauto-nomtp-graph-4k-lm] Windows free 52689 MB at start
+13:36:56 [ninfer-cauto-nomtp-graph-4k-lm] server pid 34478; waiting for http://127.0.0.1:8083/health
+13:37:12 [ninfer-cauto-nomtp-graph-4k-lm] ready after 16s
+13:38:03 [ninfer-cauto-nomtp-graph-4k-lm] benchmark exit 0; stopping server
+13:38:08 [ninfer-cauto-nomtp-graph-4k-lm] done rc=0
+13:38:24 [ninfer-cauto-mtp1-4k-lm] Windows free 22723 MB at start
+13:38:24 [ninfer-cauto-mtp1-4k-lm] server pid 36055; waiting for http://127.0.0.1:8083/health
+13:38:42 [ninfer-cauto-mtp1-4k-lm] ready after 18s
+13:39:36 [ninfer-cauto-mtp1-4k-lm] benchmark exit 0; stopping server
+13:39:42 [ninfer-cauto-mtp1-4k-lm] done rc=0
+13:39:58 [ninfer-cauto-mtp2-4k-lm] Windows free 23344 MB at start
+13:39:58 [ninfer-cauto-mtp2-4k-lm] server pid 37666; waiting for http://127.0.0.1:8083/health
+13:40:14 [ninfer-cauto-mtp2-4k-lm] ready after 16s
+13:41:08 [ninfer-cauto-mtp2-4k-lm] benchmark exit 0; stopping server
+13:41:10 [ninfer-cauto-mtp2-4k-lm] done rc=0
+13:41:32 [ninfer-cauto-mtp3-4k-lm] Windows free 22636 MB at start
+13:41:32 [ninfer-cauto-mtp3-4k-lm] server pid 39253; waiting for http://127.0.0.1:8083/health
+13:41:48 [ninfer-cauto-mtp3-4k-lm] ready after 16s
+13:42:45 [ninfer-cauto-mtp3-4k-lm] benchmark exit 0; stopping server
+13:42:49 [ninfer-cauto-mtp3-4k-lm] done rc=0
+13:43:32 [ninfer-cauto-mtp4-4k-lm] Windows free 30185 MB at start
+13:43:32 [ninfer-cauto-mtp4-4k-lm] server pid 40888; waiting for http://127.0.0.1:8083/health
+13:43:34 [ninfer-cauto-mtp4-4k-lm] SERVER EXITED during load (exit 1)
+2026-12-26 13:43:33.234  INFO  build 2026-12-26.14+9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+2026-12-26 13:43:33.237  INFO  starting engine
+2026-12-26 13:43:33.361  INFO  engine | WDDM memory when the start failed: CUDA device 0: shared 76 of 48114 MiB; 0 MiB pinned for all of them
+2026-12-26 13:43:33.362  ERROR startup failed | starting engine | 124 ms
+2026-12-26 13:43:33.362  ERROR Mistral 5 runs with context lookup or up to three MTP drafts

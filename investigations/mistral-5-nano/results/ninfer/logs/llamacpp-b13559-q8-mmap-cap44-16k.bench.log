@@ -1,0 +1,32 @@
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_thomas         r1   159.7s tok=3082 21.82 tok/s finish=stop  relative residual 2.12e-15
+FAIL  llamacpp-b13559-q8-mmap-cap44-16k fortran_thomas         r2   110.7s tok=2482 22.53 tok/s finish=stop  compile: m.f90:10:48:
+
+   10 |     real(8), dimension(n), allocatable :: cprime
+      |                                                1
+Error: Allocatable array ‘cprime’ at (1) must have a deferred shape or assumed rank
+t.f90:3:7:
+
+    3 |   use tridiag
+      |       1
+Fatal Error: Cannot open module file ‘tridiag.mod’ for reading at (1): No such file or directory
+compilation terminated.
+
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_thomas         r3   162.5s tok=3102 19.16 tok/s finish=stop  relative residual 2.12e-15
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_conservation   r1    85.8s tok=1012 13.15 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_conservation   r2    83.8s tok=1012 12.16 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_conservation   r3   107.4s tok=1012 9.47 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_index_bug      r1    19.3s tok=177 14.34 tok/s finish=stop  answer '10' (expected 10)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_index_bug      r2     8.9s tok=177 20.99 tok/s finish=stop  answer '10' (expected 10)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k fortran_index_bug      r3     7.9s tok=177 23.28 tok/s finish=stop  answer '10' (expected 10)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k python_bucket_leak     r1    94.3s tok=1149 13.45 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  llamacpp-b13559-q8-mmap-cap44-16k python_bucket_leak     r2   103.6s tok=1149 11.19 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  llamacpp-b13559-q8-mmap-cap44-16k python_bucket_leak     r3   167.6s tok=1149 6.88 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  llamacpp-b13559-q8-mmap-cap44-16k python_upwind          r1   147.2s tok=1741 12.52 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  llamacpp-b13559-q8-mmap-cap44-16k python_upwind          r2   139.8s tok=1741 12.53 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  llamacpp-b13559-q8-mmap-cap44-16k python_upwind          r3   127.1s tok=1741 13.8 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  llamacpp-b13559-q8-mmap-cap44-16k reason_latent_heat     r1    21.4s tok=174 11.37 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k reason_latent_heat     r2    14.6s tok=174 13.0 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k reason_latent_heat     r3     9.8s tok=174 18.4 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k reason_cfl             r1    15.6s tok=94 10.61 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k reason_cfl             r2     9.1s tok=94 11.52 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  llamacpp-b13559-q8-mmap-cap44-16k reason_cfl             r3     4.6s tok=94 21.66 tok/s finish=stop  answer '83.3' (expected 83.3)

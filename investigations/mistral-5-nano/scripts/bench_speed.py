@@ -16,6 +16,12 @@ Usage:
       --lengths 64 4096 8192 16384 --repeats 3 --gen 256 --out results.jsonl
   bench_speed.py --ollama gpt-oss:20b-32k ...   (Ollama native API)
   bench_speed.py ... --sustain 1800            (repeat 4K requests for 30 min)
+
+2026-12-26 additions (NInfer comparison): engine-independent client-side
+timings (gen_tok_s_client = (completion_tokens - 1) / time from first to last
+streamed chunk), PCIe rx/tx MB/s from `nvidia-smi dmon -s t`, WSL disk
+(/proc/diskstats) read/write MB, optional --stats-url snapshot before and
+after each request (NInfer /stats: speculative acceptance), --label.
 """
 import argparse
 import json
@@ -25,6 +31,23 @@ import subprocess
 import threading
 import time
 import urllib.request
+
+DISK = "sdd"  # the WSL root disk on RTXG
+
+
+def diskstats():
+    for line in open("/proc/diskstats"):
+        f = line.split()
+        if f[2] == DISK:
+            return int(f[5]) * 512, int(f[9]) * 512
+    return 0, 0
+
+
+def get_json(url):
+    try:
+        return json.load(urllib.request.urlopen(url, timeout=10))
+    except Exception as e:  # stats are optional
+        return {"error": str(e)}
 
 WORDS = ("soil moisture runoff canopy snow albedo evaporation latent sensible "
          "heat flux river basin discharge aquifer infiltration lake ice layer "
@@ -43,6 +66,23 @@ class Sampler(threading.Thread):
     def __init__(self, pid):
         super().__init__(daemon=True)
         self.pid, self.rows, self.stop = pid, [], False
+        self.pcie = []  # (t, rx MB/s, tx MB/s)
+        threading.Thread(target=self.dmon, daemon=True).start()
+
+    def dmon(self):
+        p = subprocess.Popen(["nvidia-smi", "dmon", "-s", "t", "-d", "1"],
+                             stdout=subprocess.PIPE, text=True)
+        for line in p.stdout:
+            if self.stop:
+                break
+            f = line.split()
+            if not f or f[0].startswith("#"):
+                continue
+            try:
+                self.pcie.append((time.monotonic(), float(f[1]), float(f[2])))
+            except (ValueError, IndexError):
+                continue
+        p.kill()
 
     def proc(self):
         if not self.pid:
@@ -95,7 +135,7 @@ def stream(args, text, n_gen):
     req = urllib.request.Request(url, json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     t0 = time.monotonic()
-    first = answer = None
+    first = answer = last = None
     usage = {}
     for raw in urllib.request.urlopen(req, timeout=args.timeout):
         line = raw.decode().strip()
@@ -120,20 +160,39 @@ def stream(args, text, n_gen):
             delta = (d.get("choices") or [{}])[0].get("delta", {})
             think, resp = delta.get("reasoning_content"), delta.get("content")
         now = time.monotonic() - t0
+        if think or resp:
+            last = now
         if first is None and (think or resp):
             first = now
         if answer is None and resp:
             answer = now
+    usage["_last_chunk_s"] = last
     return t0, time.monotonic(), first, answer, usage
 
 
 def one(args, sampler, n_words, tag):
+    s0 = get_json(args.stats_url) if args.stats_url else None
+    d0 = diskstats()
     t0, t1, first, answer, usage = stream(args, prompt(n_words, tag), args.gen)
+    d1 = diskstats()
+    s1 = get_json(args.stats_url) if args.stats_url else None
     w = sampler.window(t0, t1)
     rec = dict(engine="ollama" if args.ollama else args.url, model=args.ollama or args.model,
                n_words=n_words, wall_s=round(t1 - t0, 3),
                ttft_s=first and round(first, 3), first_answer_s=answer and round(answer, 3),
-               usage=usage, date=time.strftime("%Y-%m-%d %H:%M:%S"))
+               usage=usage, date=time.strftime("%Y-%m-%d %H:%M:%S"), label=args.label,
+               disk_read_mb=round((d1[0] - d0[0]) / 1e6, 1),
+               disk_write_mb=round((d1[1] - d0[1]) / 1e6, 1))
+    last, n = usage.pop("_last_chunk_s", None), usage.get("completion_tokens")
+    if first is not None and last and n and n > 1 and last > first:
+        rec["gen_tok_s_client"] = round((n - 1) / (last - first), 2)
+    if s0 is not None:
+        rec["stats_before"], rec["stats_after"] = s0, s1
+    pw = [r for r in sampler.pcie if t0 <= r[0] <= t1]
+    if pw:
+        rec.update(pcie_rx_mb_s_mean=round(st.mean(r[1] for r in pw), 1),
+                   pcie_rx_mb_s_max=max(r[1] for r in pw),
+                   pcie_tx_mb_s_mean=round(st.mean(r[2] for r in pw), 1))
     tm = usage.get("timings") or {}
     if tm:  # llama-server reports its own timings
         rec["prompt_tok_s"] = tm.get("prompt_per_second")
@@ -166,6 +225,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--sustain", type=float, default=0, help="seconds of repeated 3000-word requests")
     ap.add_argument("--out", help="append JSON lines here")
+    ap.add_argument("--stats-url", help="GET this JSON before and after each request")
+    ap.add_argument("--label", default="", help="configuration label stored in each record")
     args = ap.parse_args()
     sampler = Sampler(args.pid)
     sampler.start()

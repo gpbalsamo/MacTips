@@ -1,0 +1,13 @@
+0.00.414.482 I srv  llama_server: initializing ...
+0.00.414.506 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.604.385 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.608.515 I srv    load_model: loading model '~/llm/models/ggml-org__NemoChonk-Nano-95B-A7B-Preview-GGUF/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf'
+0.02.707.241 I common_moe_cache_fit: MoE cache arguments, 46512 MiB of weights in the CPU:
+0.02.707.252 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.02.707.252 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (4342 MiB of compute buffers on the devices, the cache keeps 4277 MiB of experts in them during generation)
+0.02.707.253 I common_moe_cache_fit:   --load-mode            : dio (46512 MiB of host weights in pinned memory, 57980 MiB of RAM available)
+0.02.707.253 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.707.254 I common_moe_cache_fit:   --threads              : 8, batch 8 (not changed)
+0.02.707.254 I common_moe_cache_fit:   --moe-cache-mib        : 4951 (15158 free - 4379 model - 389 context - 4342 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.02.707.259 I common_moe_cache_fit: same as: --moe-cache-mib 4951 --moe-cache-cpu-share 0.00 -lm dio -t 8 -tb 8 -ub 8192 -b 8192
+0.02.707.260 I common_moe_cache_fit: the cache holds 20% of the weights in the CPU: --moe-cache-cpu-share may be faster on this machine, scripts/moe-cache-tune.py measures it (see docs/moe-cache.md)

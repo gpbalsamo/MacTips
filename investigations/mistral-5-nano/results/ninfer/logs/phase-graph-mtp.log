@@ -1,0 +1,11 @@
+13:33:35 [ninfer-cauto-nomtp-graph-4k] Windows free 57004 MB at start
+13:33:35 [ninfer-cauto-nomtp-graph-4k] server pid 31233; waiting for http://127.0.0.1:8083/health
+13:33:51 [ninfer-cauto-nomtp-graph-4k] ready after 16s
+13:34:39 [ninfer-cauto-nomtp-graph-4k] benchmark exit 0; stopping server
+13:34:46 [ninfer-cauto-nomtp-graph-4k] done rc=0
+13:35:03 [ninfer-cauto-mtp1-4k] Windows free 30820 MB at start
+13:35:03 [ninfer-cauto-mtp1-4k] server pid 32787; waiting for http://127.0.0.1:8083/health
+13:35:23 [ninfer-cauto-mtp1-4k] ready after 20s
+13:36:00 [ninfer-cauto-mtp1-4k] benchmark exit 1; stopping server
+13:35:59 GUARD STOP pid 32787: Windows free 2393 MB < 3000
+13:36:03 [ninfer-cauto-mtp1-4k] done rc=5

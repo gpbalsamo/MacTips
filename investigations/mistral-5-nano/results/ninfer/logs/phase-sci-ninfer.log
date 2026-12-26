@@ -1,0 +1,78 @@
+14:10:10 [ninfer-cauto-nomtp-16k-lm] Windows free 47795 MB at start
+14:10:10 [ninfer-cauto-nomtp-16k-lm] server pid 59651; waiting for http://127.0.0.1:8083/health
+14:10:29 [ninfer-cauto-nomtp-16k-lm] ready after 19s
+PASS  ninfer-cauto-nomtp-16k-lm fortran_thomas         r1    67.5s tok=2303 35.36 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-lm fortran_thomas         r2    63.9s tok=2303 36.12 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-lm fortran_thomas         r3    63.7s tok=2303 36.23 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-lm fortran_conservation   r1    30.8s tok=976 34.43 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-lm fortran_conservation   r2    28.3s tok=976 34.64 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-lm fortran_conservation   r3    27.9s tok=976 35.14 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-lm fortran_index_bug      r1     8.4s tok=211 33.99 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-lm fortran_index_bug      r2     6.2s tok=211 34.62 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-lm fortran_index_bug      r3     6.2s tok=211 34.72 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-lm python_bucket_leak     r1    29.2s tok=924 34.46 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-lm python_bucket_leak     r2    26.8s tok=924 34.58 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-lm python_bucket_leak     r3    26.7s tok=924 34.67 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-lm python_upwind          r1    45.3s tok=1502 34.9 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-lm python_upwind          r2    43.3s tok=1502 34.8 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-lm python_upwind          r3    43.3s tok=1502 34.75 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-lm reason_latent_heat     r1     7.0s tok=181 35.17 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-lm reason_latent_heat     r2     5.0s tok=181 36.62 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-lm reason_latent_heat     r3     4.9s tok=181 37.46 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-lm reason_cfl             r1     4.7s tok=94 33.62 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-nomtp-16k-lm reason_cfl             r2     2.7s tok=94 35.11 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-nomtp-16k-lm reason_cfl             r3     2.6s tok=94 37.48 tok/s finish=stop  answer '83.3' (expected 83.3)
+14:19:34 [ninfer-cauto-nomtp-16k-lm] benchmark exit 0; stopping server
+14:19:41 [ninfer-cauto-nomtp-16k-lm] done rc=0
+14:20:24 [ninfer-cauto-nomtp-16k-graph-lm] Windows free 47001 MB at start
+14:20:24 [ninfer-cauto-nomtp-16k-graph-lm] server pid 62625; waiting for http://127.0.0.1:8083/health
+14:20:40 [ninfer-cauto-nomtp-16k-graph-lm] ready after 16s
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_thomas         r1    53.6s tok=2303 44.94 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_thomas         r2    50.6s tok=2303 45.6 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_thomas         r3    50.7s tok=2303 45.57 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_conservation   r1    24.6s tok=976 44.13 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_conservation   r2    22.2s tok=976 44.16 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_conservation   r3    22.2s tok=976 44.11 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_index_bug      r1     7.2s tok=211 42.62 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_index_bug      r2     4.9s tok=211 43.75 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_index_bug      r3     5.0s tok=211 42.52 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_bucket_leak     r1    23.8s tok=924 43.35 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_bucket_leak     r2    21.3s tok=924 43.59 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_bucket_leak     r3    21.4s tok=924 43.44 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_upwind          r1    36.6s tok=1502 43.85 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_upwind          r2    34.6s tok=1502 43.53 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_upwind          r3    34.3s tok=1502 43.92 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_latent_heat     r1     6.0s tok=181 43.47 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_latent_heat     r2     4.0s tok=181 45.84 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_latent_heat     r3     3.9s tok=181 47.39 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_cfl             r1     4.1s tok=94 41.29 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_cfl             r2     2.1s tok=94 45.13 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_cfl             r3     2.1s tok=94 46.68 tok/s finish=stop  answer '83.3' (expected 83.3)
+14:27:57 [ninfer-cauto-nomtp-16k-graph-lm] benchmark exit 0; stopping server
+14:28:00 [ninfer-cauto-nomtp-16k-graph-lm] done rc=0
+14:28:59 [ninfer-cauto-mtp1-16k-graph-lm] Windows free 49581 MB at start
+14:28:59 [ninfer-cauto-mtp1-16k-graph-lm] server pid 65293; waiting for http://127.0.0.1:8083/health
+14:29:16 [ninfer-cauto-mtp1-16k-graph-lm] ready after 17s
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_thomas         r1    41.5s tok=2303 58.86 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_thomas         r2    38.8s tok=2303 59.46 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_thomas         r3    38.8s tok=2303 59.58 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_conservation   r1    19.1s tok=976 59.13 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_conservation   r2    16.5s tok=976 59.5 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_conservation   r3    19.9s tok=976 49.36 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_index_bug      r1     7.3s tok=211 44.05 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_index_bug      r2     4.7s tok=211 45.85 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-mtp1-16k-graph-lm fortran_index_bug      r3     4.5s tok=211 47.82 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-mtp1-16k-graph-lm python_bucket_leak     r1    21.8s tok=924 48.16 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-mtp1-16k-graph-lm python_bucket_leak     r2    19.4s tok=924 48.07 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-mtp1-16k-graph-lm python_bucket_leak     r3    18.6s tok=924 50.22 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-mtp1-16k-graph-lm python_upwind          r1    58.8s tok=1502 26.67 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-mtp1-16k-graph-lm python_upwind          r2    29.7s tok=1502 50.73 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-mtp1-16k-graph-lm python_upwind          r3    26.4s tok=1502 57.17 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-mtp1-16k-graph-lm reason_latent_heat     r1     5.1s tok=181 56.18 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-mtp1-16k-graph-lm reason_latent_heat     r2     3.1s tok=181 61.81 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-mtp1-16k-graph-lm reason_latent_heat     r3     2.9s tok=181 63.87 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-mtp1-16k-graph-lm reason_cfl             r1     3.9s tok=94 50.69 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-mtp1-16k-graph-lm reason_cfl             r2     1.5s tok=94 65.43 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-mtp1-16k-graph-lm reason_cfl             r3     1.5s tok=94 65.23 tok/s finish=stop  answer '83.3' (expected 83.3)
+./bench_config.sh: line 72: syntax error near unexpected token `done'
+./bench_config.sh: line 72: `         done ;;'

@@ -1,0 +1,2 @@
+time,win_free_mb,wsl_avail_mb,swap_used_mb,gpu_mem_mib,disk_read_mb,disk_write_mb
+13:43:33,30634,58186,236,854,3,0

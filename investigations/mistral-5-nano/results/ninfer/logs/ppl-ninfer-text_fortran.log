@@ -1,0 +1,49 @@
+ninfer-perplexity: CUDA 13 backend
+build 9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+starting engine
+engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+loading weights | 50.0 GiB
+weights ready | 50.0 GiB | 11.0s | 4.54 GiB/s
+CUDA graphs ready | 435 ms
+engine | Mistral 5, 1 sequences, 1024 prompt rows layer by layer in spans of 2048, 64 MiB state, 2047 MiB expert cache
+engine | Mistral 5: host experts 43940 MiB pinned, 1756 MiB outside the pinned block (pinned up to what Windows lets this process pin for each GPU, 48038 MiB, less 4096 MiB for other pins)
+engine | Mistral 5: missing experts split between copies and 8 threads (by measured speeds)
+engine ready | NemoChonk Nano 95B A7B Preview MXFP4 | total 13.4s | weights 7.06 GiB | CUDA sync auto | driver WSL2 (WDDM)
+preparing corpus
+corpus ready | 1 streams | 23,371 input tokens | 23,370 scored tokens | 22 windows | 4.05 ms
+scoring | 1 streams | 23,370 tokens | 22 windows
+scoring | 2,047/23,370 tokens | 1/22 windows | PPL 2.7541 | 120.7 tok/s | elapsed 17.0s | ETA 2m 56.7s
+scoring | 3,071/23,370 tokens | 2/22 windows | PPL 2.7694 | 92.3 tok/s | elapsed 33.3s | ETA 3m 39.9s
+scoring | 4,095/23,370 tokens | 3/22 windows | PPL 2.7023 | 83.4 tok/s | elapsed 49.1s | ETA 3m 51.2s
+scoring | 5,119/23,370 tokens | 4/22 windows | PPL 2.3422 | 80.0 tok/s | elapsed 1m 4.0s | ETA 3m 48.2s
+scoring | 6,143/23,370 tokens | 5/22 windows | PPL 2.4583 | 78.1 tok/s | elapsed 1m 18.6s | ETA 3m 40.5s
+scoring | 7,167/23,370 tokens | 6/22 windows | PPL 2.4985 | 75.7 tok/s | elapsed 1m 34.7s | ETA 3m 34.1s
+scoring | 8,191/23,370 tokens | 7/22 windows | PPL 2.4149 | 74.0 tok/s | elapsed 1m 50.7s | ETA 3m 25.2s
+scoring | 9,215/23,370 tokens | 8/22 windows | PPL 2.5617 | 72.8 tok/s | elapsed 2m 6.7s | ETA 3m 14.6s
+scoring | 10,239/23,370 tokens | 9/22 windows | PPL 2.5766 | 71.5 tok/s | elapsed 2m 23.3s | ETA 3m 3.8s
+scoring | 11,263/23,370 tokens | 10/22 windows | PPL 2.4710 | 70.5 tok/s | elapsed 2m 39.7s | ETA 2m 51.6s
+scoring | 12,287/23,370 tokens | 11/22 windows | PPL 2.4728 | 69.9 tok/s | elapsed 2m 55.8s | ETA 2m 38.5s
+scoring | 13,311/23,370 tokens | 12/22 windows | PPL 2.5327 | 69.3 tok/s | elapsed 3m 12.0s | ETA 2m 25.1s
+scoring | 14,335/23,370 tokens | 13/22 windows | PPL 2.5335 | 69.0 tok/s | elapsed 3m 27.6s | ETA 2m 10.8s
+scoring | 15,359/23,370 tokens | 14/22 windows | PPL 2.5380 | 69.1 tok/s | elapsed 3m 42.4s | ETA 1m 56.0s
+scoring | 16,383/23,370 tokens | 15/22 windows | PPL 2.5301 | 69.0 tok/s | elapsed 3m 57.5s | ETA 1m 41.3s
+scoring | 17,407/23,370 tokens | 16/22 windows | PPL 2.5139 | 68.8 tok/s | elapsed 4m 13.0s | ETA 1m 26.7s
+scoring | 18,431/23,370 tokens | 17/22 windows | PPL 2.4901 | 68.6 tok/s | elapsed 4m 28.5s | ETA 1m 12.0s
+scoring | 19,455/23,370 tokens | 18/22 windows | PPL 2.4879 | 68.4 tok/s | elapsed 4m 44.4s | ETA 57.2s
+scoring | 20,479/23,370 tokens | 19/22 windows | PPL 2.4641 | 68.2 tok/s | elapsed 5m 0.1s | ETA 42.4s
+scoring | 21,503/23,370 tokens | 20/22 windows | PPL 2.5110 | 68.1 tok/s | elapsed 5m 15.8s | ETA 27.4s
+scoring | 22,527/23,370 tokens | 21/22 windows | PPL 2.5304 | 68.1 tok/s | elapsed 5m 30.9s | ETA 12.4s
+scoring | 23,370/23,370 tokens | 22/22 windows | PPL 2.5242 | 67.8 tok/s | elapsed 5m 44.7s | ETA 0 us
+[1/1] text_fortran.txt | 23,370 scored tokens | PPL 2.52421 | 5m 44.7s
+scoring complete | 23,370 tokens | 22 windows | PPL 2.52421 | 5m 44.7s | 67.8 tok/s
+Perplexity result
+artifact: NemoChonk Nano 95B A7B Preview MXFP4
+kv: fp8-e4m3-r256, corpus: custom-text_fortran.txt / custom, context/stride: 2048/1024
+
+domain                            tokens        mean_nll             ppl
+custom                             23370        0.925929        2.524211
+overall                            23370        0.925929        2.524211
+
+score rate: 67.8 tok/s
+report: "~/MacTips/investigations/mistral-5-nano/scripts/profiles/perplexity/NemoChonk-Nano-95B-A7B-Preview-MXFP4/mistral5/fp8-e4m3-r256/custom-text_fortran.txt/custom/20261226-152843/report.json"

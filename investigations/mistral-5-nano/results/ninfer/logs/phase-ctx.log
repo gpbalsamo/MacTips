@@ -1,0 +1,24 @@
+13:50:31 [ninfer-cauto-nomtp-8k-graph-lm] Windows free 31037 MB at start
+13:50:31 [ninfer-cauto-nomtp-8k-graph-lm] server pid 47445; waiting for http://127.0.0.1:8083/health
+13:50:47 [ninfer-cauto-nomtp-8k-graph-lm] ready after 16s
+13:52:06 [ninfer-cauto-nomtp-8k-graph-lm] benchmark exit 0; stopping server
+13:52:09 [ninfer-cauto-nomtp-8k-graph-lm] done rc=0
+13:52:36 [ninfer-cauto-nomtp-16k-graph-lm] Windows free 30730 MB at start
+13:52:36 [ninfer-cauto-nomtp-16k-graph-lm] server pid 49070; waiting for http://127.0.0.1:8083/health
+13:52:52 [ninfer-cauto-nomtp-16k-graph-lm] ready after 16s
+13:54:46 [ninfer-cauto-nomtp-16k-graph-lm] benchmark exit 0; stopping server
+13:54:53 [ninfer-cauto-nomtp-16k-graph-lm] done rc=0
+13:55:09 [ninfer-cauto-nomtp-32k-graph-lm] Windows free 23358 MB at start
+13:55:09 [ninfer-cauto-nomtp-32k-graph-lm] server pid 50767; waiting for http://127.0.0.1:8083/health
+13:55:25 [ninfer-cauto-nomtp-32k-graph-lm] ready after 16s
+13:58:07 [ninfer-cauto-nomtp-32k-graph-lm] benchmark exit 0; stopping server
+13:58:14 [ninfer-cauto-nomtp-32k-graph-lm] done rc=0
+13:58:42 [ninfer-cauto-mtp1-8k-graph-lm] Windows free 25838 MB at start
+13:58:42 [ninfer-cauto-mtp1-8k-graph-lm] server pid 52667; waiting for http://127.0.0.1:8083/health
+13:58:56 [ninfer-cauto-mtp1-8k-graph-lm] SERVER EXITED during load (exit 143)
+13:58:54 GUARD STOP pid 52667: Windows free 1874 MB < 3000
+2026-12-26 13:58:42.650  INFO  engine | Mistral 5 uses MTP. For copy proposals, use --lookup-ngram. This model ignores --ngram-draft-tokens.
+2026-12-26 13:58:42.680  INFO  engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+2026-12-26 13:58:42.682  INFO  engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+2026-12-26 13:58:43.435  INFO  loading weights | 48.7 GiB
+2026-12-26 13:58:53.436  INFO    loading weights 92.9% | 45.3 GiB/48.7 GiB | 4.52 GiB/s | ETA 768 ms
