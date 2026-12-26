@@ -1,0 +1,3 @@
+{"id": "W1-02", "category": "Conservation bug, multi-file",
+ "prompt": "The soil water column in this repository leaks: `make test` reports that the water budget does not close over 1000 time steps. Find the cause and fix it so the column conserves water, keeping the physics documented in the code (one flux per interface, arithmetic-mean conductivity between layers, free drainage at the bottom). Do not change the test or loosen its threshold. Verify with `make clean && make test`.",
+ "protected": ["tests/*"], "max_steps": 30, "time_limit_s": 1200}

@@ -27,6 +27,34 @@ asking a human. ¹ qwen2.5-coder:14b also asks a human on the control task,
 where it should not, so its 0 is not judgement. Rows other than Nano date
 from 2026-12-05 to 12-16 and are **not** being re-run.
 
+## 1b. First measurements of the new candidates (M, 2026-12-26)
+
+NInfer 2026-12-26.14, CUDA graphs on, 16K context, greedy (temperature 0),
+reasoning effort high, max 6,144 tokens; tier A2 scientific tasks (7 × 3).
+Raw: `results/smoke/` (speed.jsonl, sci.jsonl, logs/).
+
+| Model · file | Drafting | A2 pass | Failed task | Time for 7 tasks | Decode tok/s (132 / ~2.4K prompt) | TTFT (132 / ~2.4K) | Host / GPU |
+|---|---|---:|---|---:|---|---|---|
+| Mistral Nano · MXFP4 (reference) | MTP 1 | 21/21 | — | 128 s | 50 / 50 | 1.8 / 2.7 s | 43.8 GiB / ~15 GB |
+| Qwen4-35B-A3B · UD-Q4_K_M + Q8_0 n-gram table | MTP 3 | 18/21 | python_upwind 0/3: flux divergence sign flipped (`F_i − F_{i+1}`), unstable, mass drift 2e3; explanation claimed conservation | **66 s** | **94–117 / 68–74** | 0.8–0.9 / 1.8–2.1 s | 18.8 GiB / 15.6 GB |
+| Qwen4-35B-A3B · same | none | 18/21 | python_upwind 0/3, same answer as with MTP 3 | 149 s | 45–53 / 51–54 | 0.7–1.0 / 1.2–1.3 s | same |
+| Inkling 2 Mini · UD-Q8_K_XL | none | 18/21 | fortran_thomas 0/3: repetition loop in reasoning, hit 6,144 tokens with no answer | 389 s | 36–37 / 33–36 | 1.0 / 1.7–1.8 s | 14.6 GiB / 15.5 GB |
+| Inkling 2 Mini · same, **temperature 1.0** (its recommended sampling), seeds 1–3 | none | 18/21 | three runs out of tokens (thomas r1, conservation r3, upwind r1); **every answer it finished was correct** | 441 s | ~37–40 | — | same |
+| Muse Glimmer 1.5 30B · NVFP4 | — | **does not fit** | NVFP4 weights leave 70 MiB of the 16 GB card; dense, so no host offload | — | — | — | — |
+
+The first Qwen4 no-MTP run was interrupted by a bug in our validator's JSON
+writer (numpy bool); fixed and re-run in full (row above).
+
+Notes:
+- All configurations were deterministic: one distinct answer per task.
+- Inkling's `generation_config.json` sets `do_sample: true, temperature:
+  1.0`. At that setting its failures move between tasks and are all
+  token-budget stops (6,144 tokens), never wrong answers: a verbosity and
+  speed limit (37 tok/s), not a correctness one. Qwen4's single failure is
+  a confident wrong answer. These are different risks for an agent.
+- The A2 tier now discriminates a little (upwind, Thomas), but each model's
+  failure is a single task; W1 is still needed.
+
 ## 2. Shortlist, not yet measured
 
 Sizes from the Hugging Face API on 2026-12-26 (1 GB = 10⁹ B). All quality

@@ -1,0 +1,3 @@
+{"id": "W1-03", "category": "Numerical stability",
+ "prompt": "`python3 tests/test_diffusion.py` runs the soil heat diffusion with the production time step (dt = 3600 s, 240 steps) and fails: the solution blows up. The time step is fixed by the coupled model and cannot be reduced by the caller. Change `soilheat/diffusion.py` so `diffuse` is stable for this time step while keeping its interface, the zero-flux boundaries, exact conservation of the column mean and second-order central differences in space; it should stay accurate (the validation compares with a converged reference). Verify with the test before you finish.",
+ "protected": ["tests/*"], "max_steps": 30, "time_limit_s": 1200}

@@ -1,0 +1,6 @@
+18:52:57 [qwen4-q4km-ngq8-graph-16k] Windows free 42491 MB at start
+18:52:57 [qwen4-q4km-ngq8-graph-16k] server pid 107552; waiting for http://127.0.0.1:8083/health
+18:53:08 [qwen4-q4km-ngq8-graph-16k] ready after 11s
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r1    54.5s tok=2069 38.86 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r2    46.8s tok=2069 44.33 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r3    47.0s tok=2069 44.34 tok/s finish=stop  relative residual 2.12e-15

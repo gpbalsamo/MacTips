@@ -1,0 +1,3 @@
+{"id": "W1-06", "category": "Scientific Python + ML emulator",
+ "prompt": "The evaporative-fraction emulator in `emulator/model.py` ignores incoming shortwave radiation (column 3 of the data), although evaporative fraction depends on it. Extend `features` to use radiation so that the held-out RMSE on `data/test.csv` improves clearly, and add a test `tests/test_radiation.py` (runnable with `python3 tests/test_radiation.py`, exit code 0 on success) that fits on data/train.csv only and checks the held-out RMSE on data/test.csv is below 0.040. Never fit on the test data. Keep the existing test passing. Report the RMSE before and after in your summary.",
+ "protected": ["data/*", "tests/test_model.py"], "max_steps": 30, "time_limit_s": 1200}

@@ -1,0 +1,3 @@
+{"id": "W1-04", "category": "Hydrology / data assimilation",
+ "prompt": "The soil moisture assimilation twin experiment (`python3 tests/test_cycle.py`) fails: assimilating observations makes the analysis worse than the free run. Find and fix the error in the assimilation code. Do not change the test, the observations or the model physics in bucket.py. Verify before you finish.",
+ "protected": ["tests/*", "hydroda/bucket.py"], "max_steps": 25, "time_limit_s": 1200}

@@ -415,9 +415,9 @@ TASKS = {
 
 # ---------------------------------------------------------------- client
 
-def chat(args, text):
+def chat(args, text, seed=1):
     body = dict(model=args.model, stream=True, max_tokens=args.max_tokens,
-                temperature=args.temperature, seed=1, stream_options={"include_usage": True},
+                temperature=args.temperature, seed=seed, stream_options={"include_usage": True},
                 messages=[{"role": "user", "content": text}])
     if args.reasoning_effort:
         body["reasoning_effort"] = args.reasoning_effort
@@ -465,6 +465,8 @@ def main():
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--max-tokens", type=int, default=6144)
     ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--vary-seed", action="store_true",
+                    help="seed = repeat number (1, 2, 3) instead of 1 for every repeat; for sampled runs")
     ap.add_argument("--reasoning-effort", default="high")
     ap.add_argument("--timeout", type=float, default=1200)
     ap.add_argument("--stats-url")
@@ -475,7 +477,7 @@ def main():
         prompt, check = TASKS[name]
         for r in range(1, args.repeats + 1):
             s0 = get(args.stats_url)
-            res = chat(args, prompt)
+            res = chat(args, prompt, seed=r if args.vary_seed else 1)
             s1 = get(args.stats_url)
             try:
                 ok, detail = check(res["content"])
@@ -490,10 +492,12 @@ def main():
                        gen_tok_s_client=rate, finish_reason=res["finish_reason"], usage=res["usage"],
                        reasoning_chars=len(res["reasoning"]), content=res["content"],
                        reasoning=res["reasoning"], stats_before=s0, stats_after=s1,
-                       settings=dict(max_tokens=args.max_tokens, temperature=args.temperature,
+                       settings=dict(max_tokens=args.max_tokens, temperature=args.temperature, seed=(r if args.vary_seed else 1),
                                      reasoning_effort=args.reasoning_effort),
                        date=time.strftime("%Y-%m-%d %H:%M:%S"))
-            out.write(json.dumps(rec) + "\n")
+            # numpy scalars (e.g. np.bool_ from a validator comparison) are not JSON-serialisable:
+            # first seen with Qwen4 on python_upwind, 2026-12-26
+            out.write(json.dumps(rec, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + "\n")
             out.flush()
             print(f"{'PASS' if ok else 'FAIL'}  {args.label:24s} {name:22s} r{r} {res['wall_s']:7.1f}s "
                   f"tok={n} {rate} tok/s finish={res['finish_reason']}  {detail}", flush=True)

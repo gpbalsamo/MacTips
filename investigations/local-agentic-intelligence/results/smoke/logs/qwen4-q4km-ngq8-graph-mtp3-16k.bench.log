@@ -1,0 +1,21 @@
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_thomas         r1    22.1s tok=2069 99.08 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_thomas         r2    21.8s tok=2069 95.24 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_thomas         r3    17.2s tok=2069 120.19 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_conservation   r1    11.8s tok=1099 107.91 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_conservation   r2     8.6s tok=1099 128.66 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_conservation   r3     9.8s tok=1099 113.06 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_index_bug      r1     3.5s tok=304 133.87 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_index_bug      r2     2.4s tok=304 132.63 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_index_bug      r3     2.3s tok=304 135.86 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k python_bucket_leak     r1     8.8s tok=928 127.01 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k python_bucket_leak     r2     7.2s tok=928 130.12 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k python_bucket_leak     r3     7.0s tok=928 132.76 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+FAIL  qwen4-q4km-ngq8-graph-mtp3-16k python_upwind          r1    18.6s tok=2246 127.88 tok/s finish=stop  mass drift 2.15e+03, max |q - ref| 6.66e+19, input unchanged True
+FAIL  qwen4-q4km-ngq8-graph-mtp3-16k python_upwind          r2    17.8s tok=2246 126.59 tok/s finish=stop  mass drift 2.15e+03, max |q - ref| 6.66e+19, input unchanged True
+FAIL  qwen4-q4km-ngq8-graph-mtp3-16k python_upwind          r3    19.3s tok=2246 116.59 tok/s finish=stop  mass drift 2.15e+03, max |q - ref| 6.66e+19, input unchanged True
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_latent_heat     r1     4.1s tok=436 137.45 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_latent_heat     r2     3.6s tok=436 124.05 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_latent_heat     r3     3.1s tok=436 140.21 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_cfl             r1     3.4s tok=318 128.6 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_cfl             r2     2.8s tok=318 114.47 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_cfl             r3     3.0s tok=318 108.78 tok/s finish=stop  answer '83.3' (expected 83.3)

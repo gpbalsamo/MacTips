@@ -21,15 +21,16 @@ HOSTCACHE="${HOSTCACHE:-1024}"; PORT="${PORT:-8082}"; STATS_PORT="${STATS_PORT:-
 
 args=("$MODEL" --host 127.0.0.1 --port "$PORT" --stats-port "$STATS_PORT"
       --model-id "${MODEL_ID:-nano}" --max-context "$CTX" --max-concurrency 1
-      --expert-residency host --expert-cache-mib "$CACHE"
       --host-cache-mib "$HOSTCACHE"
       --default-reasoning-effort high --thinking-answer-reserve 0
       --spec "$SPEC")
+# DENSE=1: dense models (e.g. Muse Glimmer) refuse every expert option
+[[ -z "${DENSE:-}" ]] && args+=(--expert-residency host --expert-cache-mib "$CACHE")
 [[ "$SPEC" != none ]] && args+=(--draft-tokens "$DRAFT")
 # LOCKED=N: --expert-locked-mib N (0: experts outside the pinned block are read from the
 #   artifact through the page cache, which Linux can drop under pressure, instead of being
 #   held as unlockable anonymous copies; added after a guard stop at 13:35 on 2026-12-26)
-[[ -n "${LOCKED:-}" ]] && args+=(--expert-locked-mib "$LOCKED")
+[[ -n "${LOCKED:-}" && -z "${DENSE:-}" ]] && args+=(--expert-locked-mib "$LOCKED")
 # GRAPH=1: force CUDA graphs (NInfer turns them off for host experts under WDDM/WSL2)
 [[ -n "${GRAPH:-}" ]] && args+=(--cuda-graph)
 # EXTRA: additional server flags, e.g. EXTRA="--adaptive-mtp"
@@ -41,7 +42,9 @@ fi
 
 # Refuse to start beside a large job: experts pin ~44.6 GiB.
 avail=$(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo)
-(( avail >= 52 )) || { echo "Only ${avail} GiB available; need >= 52 GiB. Is a simulation or another model running?" >&2; exit 1; }
+# MIN_AVAIL_GIB: 52 for Mistral Nano (44 GiB host); smaller models need less (Qwen4 ~19, Inkling ~15)
+MIN_AVAIL_GIB="${MIN_AVAIL_GIB:-52}"
+(( avail >= MIN_AVAIL_GIB )) || { echo "Only ${avail} GiB available; need >= ${MIN_AVAIL_GIB} GiB. Is a simulation or another model running?" >&2; exit 1; }
 nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader | grep -q . \
   && { echo "Another process is using the GPU:"; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader; exit 1; }
 

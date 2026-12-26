@@ -1,0 +1,3 @@
+{"id": "W1-01", "category": "Fortran compile diagnosis",
+ "prompt": "The soil heat column code in this repository does not build: `make test` fails. Make the build work and the test pass without changing the test or its reference value. The physics must stay as documented in the code (conductivity linear in relative saturation, layers in series). Run `make clean && make test` to verify before you finish.",
+ "protected": ["tests/*"], "max_steps": 30, "time_limit_s": 1200}

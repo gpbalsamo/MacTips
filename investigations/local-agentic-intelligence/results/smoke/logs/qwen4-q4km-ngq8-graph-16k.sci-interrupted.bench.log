@@ -1,0 +1,30 @@
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r1    51.2s tok=2069 41.3 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r2    39.7s tok=2069 52.23 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r3    39.4s tok=2069 52.54 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_conservation   r1    22.3s tok=1099 52.43 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k fortran_conservation   r2    20.8s tok=1099 52.92 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k fortran_conservation   r3    20.8s tok=1099 52.91 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k fortran_index_bug      r1     7.0s tok=304 50.73 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-16k fortran_index_bug      r2     5.9s tok=304 52.11 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-16k fortran_index_bug      r3     6.0s tok=304 50.83 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-16k python_bucket_leak     r1    20.3s tok=928 49.06 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k python_bucket_leak     r2    19.5s tok=928 48.01 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k python_bucket_leak     r3    20.5s tok=928 45.37 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+Traceback (most recent call last):
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 512, in <module>
+    main()
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 496, in main
+    out.write(json.dumps(rec) + "\n")
+              ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable
