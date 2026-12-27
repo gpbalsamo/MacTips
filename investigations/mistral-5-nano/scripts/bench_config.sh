@@ -35,10 +35,11 @@ case $engine in
             # kernel must evict llama.cpp's mmapped expert pages inside it (WSL otherwise
             # keeps them and Windows runs out first; guard stop 14:37). Same PID, no sudo.
             cap=(); [[ -n "${MEMCAP:-}" ]] && cap=(systemd-run --user --scope --quiet -p MemoryMax="$MEMCAP" -p MemorySwapMax=0)
-            PORT=$port "${cap[@]}" "$HERE/run_nano_server.sh" "$CTX" "${lx[@]}" > "$LOGDIR/$label.server.log" 2>&1 & ;;
+            PORT=$port "${cap[@]}" "$HERE/${LLAMA_LAUNCHER:-run_nano_server.sh}" "$CTX" "${lx[@]}" > "$LOGDIR/$label.server.log" 2>&1 & ;;
   *) echo "unknown engine $engine"; exit 1 ;;
 esac
 spid=$!
+: > "$LOGDIR/$label.guard.log"   # fresh per run: a stale GUARD STOP from an earlier run under this label gave a false rc=5 (2026-12-27)
 "$HERE/memguard.sh" "$spid" "$LOGDIR/$label.guard.csv" 2>>"$LOGDIR/$label.guard.log" &
 gpid=$!
 t0=$(date +%s)

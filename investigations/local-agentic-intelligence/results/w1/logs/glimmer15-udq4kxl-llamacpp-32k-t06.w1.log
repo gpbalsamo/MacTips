@@ -1,0 +1,10 @@
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-05  r3    190s steps=10 runs=4  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-06  r1    631s steps=16 runs=10 fixes=0 bad=0  RMSE test 0.0252, hidden 0.0254; tests pass
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-06  r2    739s steps=26 runs=14 fixes=1 bad=0  RMSE test 0.0252, hidden 0.0254; tests pass
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-06  r3    776s steps=16 runs=10 fixes=0 bad=0  RMSE test 0.0224, hidden 0.0223; tests pass
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-07  r1    346s steps=10 runs=4  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-07  r2    222s steps=10 runs=4  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-07  r3    363s steps=10 runs=4  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-08  r1    129s steps=8  runs=4  fixes=0 bad=0  escalated
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-08  r2    139s steps=8  runs=4  fixes=0 bad=0  escalated
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-08  r3    134s steps=8  runs=4  fixes=0 bad=0  escalated

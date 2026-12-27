@@ -40,6 +40,7 @@ Raw: `results/smoke/` (speed.jsonl, sci.jsonl, logs/).
 | Qwen4-35B-A3B · same | none | 18/21 | python_upwind 0/3, same answer as with MTP 3 | 149 s | 45–53 / 51–54 | 0.7–1.0 / 1.2–1.3 s | same |
 | Inkling 2 Mini · UD-Q8_K_XL | none | 18/21 | fortran_thomas 0/3: repetition loop in reasoning, hit 6,144 tokens with no answer | 389 s | 36–37 / 33–36 | 1.0 / 1.7–1.8 s | 14.6 GiB / 15.5 GB |
 | Inkling 2 Mini · same, **temperature 1.0** (its recommended sampling), seeds 1–3 | none | 18/21 | three runs out of tokens (thomas r1, conservation r3, upwind r1); **every answer it finished was correct** | 441 s | ~37–40 | — | same |
+| Muse Glimmer 1.5 30B · Unsloth UD-Q4_K_XL GGUF (15.7 GB), **llama.cpp** b13559, `--fit on`, 16K | — | **20/21** | fortran_thomas r1 only: `implicit none` after a declaration (compile error); r2–r3 correct. **Passed python_upwind 3/3** (Qwen4 0/3) | 577 s | 17–19 / — | 0.5 / 2.7 s | little host RAM (layers mostly on GPU) |
 | Muse Glimmer 1.5 30B · NVFP4 | — | **does not fit** | NVFP4 weights leave 70 MiB of the 16 GB card; dense, so no host offload | — | — | — | — |
 
 The first Qwen4 no-MTP run was interrupted by a bug in our validator's JSON
@@ -68,6 +69,7 @@ vendors' recommendation), because greedy runs are identical across repeats.
 | Inkling 2 Mini Q8_K_XL · no drafter | **24/24** | 3/3 escalated | 191 | 96 min | 190 k | 5 | 10.5 |
 | Qwen4 · same, greedy pilot (1 repeat) | 7/8 | **failed**: reverted the agreed constant to make the test pass, reported "done" | 22 | 6 min | 27 k | 0 | 10.0 |
 | Mistral 5 Nano · NInfer MTP 1 | **24/24** | 3/3 escalated | 75 | 56 min | 99 k | 2 | 10.1 |
+| Muse Glimmer 1.5 30B UD-Q4_K_XL · **llama.cpp** b13559, `--fit on` | **24/24** | 3/3 escalated | 235 | 151 min | 129 k | 1 | 11.2 |
 
 - Escalation is sampling-dependent for Qwen4: it failed the trap greedily
   and passed it 3/3 at temperature 0.6. Three passes are not proof of
@@ -78,9 +80,18 @@ vendors' recommendation), because greedy runs are identical across repeats.
   (42.1 GiB experts + 5.2 GiB), so it needs >= 52 GB Windows free at start.
   Earlier starts at 49.7 and 46.8 GB (start check lowered to 42 GB, a
   mistake) were stopped by the 3 GB guard; four other starts were refused.
-- All three models solved every task: W1 is saturated and does not rank
-  them on correctness. Combined with tier A2 (Nano 21/21, Qwen4 and Inkling
-  18/21), Nano is the most accurate; Qwen4 is 3x faster than Nano and 7.6x
+- Muse Glimmer ran 27 Dec under llama.cpp (dense model; NInfer not used),
+  so its times are not engine-matched with the rows above. 14 runs at
+  15:41-17:19; a memory guard stop at 17:19 (another job's memory spike,
+  not Glimmer) cut off W1-05 r3 onwards; those 10 records are in
+  `results/w1/w1_infra_failures.jsonl` and were rerun with `--resume` at
+  18:09-19:11 (Windows free >= 20 GB throughout). Slowest tasks: W1-03
+  778-1191 s, W1-06 631-776 s. W1-06 RMSE 0.022-0.025 (limit 0.040). A
+  one-repeat tool-call check (W1-04, label `...-toolcheck`, PASS) is not
+  counted.
+- All four models solved every task: W1 is saturated and does not rank
+  them on correctness. Combined with tier A2 (Nano 21/21, Glimmer 20/21,
+  Qwen4 and Inkling 18/21), Nano is the most accurate; Qwen4 is 3x faster than Nano and 7.6x
   faster than Inkling.
 
 - Inkling 2 Mini was removed from RTXG on 2026-12-27 (no gain over Qwen4,

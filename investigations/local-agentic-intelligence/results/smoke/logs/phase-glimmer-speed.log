@@ -1,0 +1,5 @@
+12:06:19 [glimmer15-udq4kxl-llamacpp-16k] Windows free 51821 MB at start
+12:06:19 [glimmer15-udq4kxl-llamacpp-16k] server pid 198050; waiting for http://127.0.0.1:8081/health
+12:06:28 [glimmer15-udq4kxl-llamacpp-16k] ready after 9s
+12:08:00 [glimmer15-udq4kxl-llamacpp-16k] benchmark exit 0; stopping server
+12:08:02 [glimmer15-udq4kxl-llamacpp-16k] done rc=0
