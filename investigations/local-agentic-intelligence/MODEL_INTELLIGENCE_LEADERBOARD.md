@@ -83,6 +83,10 @@ vendors' recommendation), because greedy runs are identical across repeats.
   18/21), Nano is the most accurate; Qwen4 is 3x faster than Nano and 7.6x
   faster than Inkling.
 
+- Inkling 2 Mini was removed from RTXG on 2026-12-27 (no gain over Qwen4,
+  7.6x slower); its results stay here; provenance in
+  `results/inkling-2-mini.provenance.removed.txt`.
+
 ## 2. Shortlist, not yet measured
 
 Sizes from the Hugging Face API on 2026-12-26 (1 GB = 10⁹ B). All quality
