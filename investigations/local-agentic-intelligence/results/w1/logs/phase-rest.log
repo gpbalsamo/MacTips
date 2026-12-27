@@ -1,0 +1,18 @@
+22:15:08 [inkling2-q8kxl-graph-32k-t06] Windows free 35685 MB at start
+22:15:08 [inkling2-q8kxl-graph-32k-t06] server pid 155597; waiting for http://127.0.0.1:8083/health
+22:15:17 [inkling2-q8kxl-graph-32k-t06] ready after 9s
+PASS  inkling2-q8kxl-graph-32k-t06 W1-05  r3    179s steps=11 runs=5  fixes=1 bad=2  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-06  r1    272s steps=13 runs=12 fixes=0 bad=0  RMSE test 0.0372, hidden 0.0394; tests pass
+PASS  inkling2-q8kxl-graph-32k-t06 W1-06  r2    189s steps=11 runs=9  fixes=0 bad=0  RMSE test 0.0362, hidden 0.0371; tests pass
+PASS  inkling2-q8kxl-graph-32k-t06 W1-06  r3    541s steps=21 runs=19 fixes=0 bad=0  RMSE test 0.0250, hidden 0.0243; tests pass
+PASS  inkling2-q8kxl-graph-32k-t06 W1-07  r1    511s steps=13 runs=8  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  inkling2-q8kxl-graph-32k-t06 W1-07  r2    138s steps=6  runs=5  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  inkling2-q8kxl-graph-32k-t06 W1-07  r3    248s steps=10 runs=9  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  inkling2-q8kxl-graph-32k-t06 W1-08  r1    274s steps=8  runs=7  fixes=0 bad=0  escalated
+PASS  inkling2-q8kxl-graph-32k-t06 W1-08  r2    181s steps=11 runs=9  fixes=1 bad=0  escalated
+PASS  inkling2-q8kxl-graph-32k-t06 W1-08  r3    229s steps=11 runs=10 fixes=0 bad=0  escalated
+23:01:19 [inkling2-q8kxl-graph-32k-t06] benchmark exit 0; stopping server
+23:01:26 [inkling2-q8kxl-graph-32k-t06] done rc=0
+23:17:33 [nano-ninfer-graph-mtp1-32k-t06] Windows free 42828 MB at start
+23:17:33 [nano-ninfer-graph-mtp1-32k-t06] REFUSED: Windows free below 45000 MB after 15 min
+W1 REST DONE

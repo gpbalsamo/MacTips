@@ -1,0 +1,27 @@
+ninfer-serve ninfer-serve 2026-12-26.14+9fc22c8 | ~/llm/models/ninfer/NemoChonk-Nano-95B-A7B-Preview-MXFP4-ninferall-v4.ninfer --host 127.0.0.1 --port 8082 --stats-port 8083 --model-id nano-ninfer-graph-mtp1-32k-t06 --max-context 32768 --max-concurrency 1 --host-cache-mib 256 --default-reasoning-effort high --thinking-answer-reserve 0 --spec mtp --expert-residency host --expert-cache-mib auto --draft-tokens 1 --expert-locked-mib 0 --cuda-graph 
+ninfer-serve: CUDA 13 backend
+2026-12-27 09:18:37.856  INFO  build 2026-12-26.14+9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+2026-12-27 09:18:37.859  INFO  starting engine
+2026-12-27 09:18:37.984  INFO  engine | Mistral 5 uses MTP. For copy proposals, use --lookup-ngram. This model ignores --ngram-draft-tokens.
+2026-12-27 09:18:38.026  INFO  engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+2026-12-27 09:18:38.028  INFO  engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+2026-12-27 09:18:38.737  INFO  loading weights | 48.7 GiB
+2026-12-27 09:18:48.737  INFO    loading weights 97.7% | 47.6 GiB/48.7 GiB | 4.76 GiB/s | ETA 236 ms
+2026-12-27 09:18:50.948  INFO  weights ready | 48.7 GiB | 12.2s | 3.99 GiB/s
+2026-12-27 09:18:55.160  INFO  CUDA graphs ready | 3.1s
+2026-12-27 09:18:55.160  INFO  engine | Mistral 5, 1 sequences, 8192 prompt rows layer by layer in spans of 32768, 285 MiB state at most, growing with the sequences beside an elastic expert cache, 3970 MiB expert cache
+2026-12-27 09:18:55.160  INFO  engine | Mistral 5 verification trail, 1 rows shared across slots, 27.1 MiB
+2026-12-27 09:18:55.160  INFO  engine | Mistral 5: host experts 42148 MiB pinned, 5180 MiB outside the pinned block (pinned up to what Windows lets this process pin for each GPU, 48038 MiB, less 5888 MiB for other pins)
+2026-12-27 09:18:55.160  INFO  engine | Mistral 5: missing experts split between copies and 8 threads (by measured speeds)
+2026-12-27 09:18:55.233  INFO  engine ready | NemoChonk Nano 95B A7B Preview MXFP4 | total 17.4s | weights 6.07 GiB | CUDA sync auto | driver WSL2 (WDDM)
+2026-12-27 09:18:55.233  INFO  capacity | KV 32,768 tokens, fp8, explicit | pages 0/0 | runtime 8.30 GiB | free 448.2 MiB
+2026-12-27 09:18:55.233  INFO  embedding | pinned host memory, read in place
+2026-12-27 09:18:55.233  INFO  context cache | host images 256.0 MiB, shared pages | disk tier off | prefix cache file off | slots 1
+2026-12-27 09:18:55.762  INFO  warmup complete | 529 ms
+2026-12-27 09:18:55.762  INFO  listening on http://127.0.0.1:8082 | model nano-ninfer-graph-mtp1-32k-t06 | auth disabled
+2026-12-27 09:18:55.762  INFO  webui http://127.0.0.1:8082/
+2026-12-27 09:18:55.762  INFO  api base http://127.0.0.1:8082/v1
+2026-12-27 09:18:56.653  INFO  req#1 started | openai-chat non-stream | 2 messages | max output 8,192 | thinking high | tools 7
+2026-12-27 09:18:59.996  INFO  stopping | running and queued requests are cancelled
+2026-12-27 09:19:00.669  WARN  req#1 failed during generation | openai-chat | HTTP 503 | service unavailable
+2026-12-27 09:19:00.671  INFO  server stopped

@@ -300,15 +300,24 @@ def main():
     ap.add_argument("--time-limit", type=int, default=1800); ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--keep", action="store_true", help="keep the work directories for inspection")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--resume", action="store_true", help="skip (task, repeat) pairs already in --out for this label")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
+    done = set()
+    if args.resume and Path(args.out).exists():
+        for line in open(args.out):
+            rec = json.loads(line)
+            if rec.get("label") == args.label:
+                done.add((rec["task"], rec["repeat"]))
     out = open(args.out, "a")
     ids = args.task or sorted(p.name for p in TASKS.iterdir() if (p / "task.json").exists())
     for tid in ids:
         d = TASKS / tid
         spec = json.loads((d / "task.json").read_text())
         for r in range(1, args.repeats + 1):
+            if (tid, r) in done:
+                continue
             rec = run_one(args, d, spec, r)
             out.write(json.dumps(rec) + "\n"); out.flush()
             print("%s  %-24s %-6s r%d %6.0fs steps=%-2d runs=%-2d fixes=%d bad=%d  %s" % (

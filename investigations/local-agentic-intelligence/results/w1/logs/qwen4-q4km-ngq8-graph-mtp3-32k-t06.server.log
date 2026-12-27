@@ -1,0 +1,43 @@
+ninfer-serve ninfer-serve 2026-12-26.14+9fc22c8 | ~/llm/models/ninfer/qwen4-35b-a3b/Qwen4-35B-A3B-UD-Q4_K_M-ninfer-v3.ninfer --host 127.0.0.1 --port 8082 --stats-port 8083 --model-id qwen4-q4km-ngq8-graph-mtp3-32k-t06 --max-context 32768 --max-concurrency 1 --host-cache-mib 256 --default-reasoning-effort high --thinking-answer-reserve 0 --spec mtp --expert-residency host --expert-cache-mib auto --draft-tokens 3 --expert-locked-mib 0 --cuda-graph --ngram-table ~/llm/models/ninfer/qwen4-35b-a3b/Qwen4-35B-A3B-ngram-table-Q8_0-ninfer-v3.ninfer 
+ninfer-serve: CUDA 13 backend
+2026-12-26 21:02:10.649  INFO  build 2026-12-26.14+9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+2026-12-26 21:02:10.653  INFO  starting engine
+2026-12-26 21:02:10.811  WARN  engine | Qwen4-35B-A3B: n-gram table gguf_q8_0, sha256 3d2a20b504be4f7f..., in place of the gguf_iq4_nl table the model names, sha256 cd720cc014676726...; its hash constants and geometry match the model's, its values are not checked
+2026-12-26 21:02:10.836  INFO  engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+2026-12-26 21:02:10.838  INFO  engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+2026-12-26 21:02:11.881  INFO  loading weights | 22.0 GiB
+2026-12-26 21:02:16.522  INFO  weights ready | 22.0 GiB | 4.6s | 4.74 GiB/s
+2026-12-26 21:02:19.081  INFO  CUDA graphs ready | 1.9s
+2026-12-26 21:02:19.081  INFO  engine | Qwen4-35B-A3B: 1 stage(s), prompt chunks of 1024 tokens, peer-prefill span cap 0 chunk(s) in spans of 16384 (739 MiB, expert groups), experts in host memory, n-gram table read from its table artifact, row cache capacity 0 MiB, state 49 MiB, snapshots 123 MiB, workspace 1402 MiB, expert cache 10372 MiB, CUDA Graphs 22 MiB
+2026-12-26 21:02:19.081  INFO  engine | Qwen4-35B-A3B: released 887 MiB of unused context memory until requests grow
+2026-12-26 21:02:19.081  INFO  engine | Qwen4-35B-A3B: rank 0 expert cache 10371.7 MiB (limit auto, elastic 4818.0 MiB, workspace loans 2545.5 MiB), 243.6 MiB free (CUDA), target 384 MiB
+2026-12-26 21:02:19.081  INFO  engine | Qwen4-35B-A3B: the CPU computes missing experts (8 pinned threads, avx-vnni; split by measured speeds)
+2026-12-26 21:02:19.081  INFO  engine | Qwen4-35B-A3B: MTP speculative decoding, 3 drafts a round, through the proposal head
+2026-12-26 21:02:19.081  INFO  engine | Qwen4-35B-A3B drafts with its MTP block only; n-gram copy proposals (--ngram-draft-tokens) are not available for it
+2026-12-26 21:02:19.084  INFO  engine ready | qwen4-35b-a3b | total 8.4s | weights 2.71 GiB | CUDA sync auto | driver WSL2 (WDDM)
+2026-12-26 21:02:19.084  INFO  capacity | KV 32,768 tokens, bf16, explicit | pages 0/0 | runtime 1.42 GiB | free 243.6 MiB
+2026-12-26 21:02:19.084  INFO  context cache | host images 256.0 MiB, shared pages | disk tier off | prefix cache file off | slots 1
+2026-12-26 21:02:19.528  INFO  warmup complete | 444 ms
+2026-12-26 21:02:19.528  INFO  listening on http://127.0.0.1:8082 | model qwen4-q4km-ngq8-graph-mtp3-32k-t06 | auth disabled
+2026-12-26 21:02:19.528  INFO  webui http://127.0.0.1:8082/
+2026-12-26 21:02:19.528  INFO  api base http://127.0.0.1:8082/v1
+2026-12-26 21:02:21.280  INFO  req#1 started | openai-chat non-stream | 2 messages | max output 8,192 | thinking high | tools 7
+2026-12-26 21:02:24.102  INFO  req#1 done | openai-chat | tool calls 2 | prompt 836 | output 75 | cache 0 (0.0%) | TTFT 1.9s | total 2.8s | prefill 438.3 tok/s | decode 81.1 tok/s | mtp accepted 51/75 (68.0%)
+2026-12-26 21:02:24.154  INFO  req#2 started | openai-chat non-stream | 5 messages | max output 8,192 | thinking high | tools 7
+2026-12-26 21:02:24.530  INFO  throughput | 5.0s | prefill 167.2 tok/s (836 tok) | decode 15.0 tok/s (75 tok) | running 1 (prefill 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 21:02:25.862  INFO  req#2 done | openai-chat | tool calls 3 | prompt 1,145 | output 79 | cache 910 (79.5%, private endpoint) | TTFT 1000 ms | total 1.7s | prefill 236.2 tok/s | decode 109.4 tok/s | mtp accepted 60/63 (95.2%)
+2026-12-26 21:02:25.886  INFO  req#3 started | openai-chat non-stream | 9 messages | max output 8,192 | thinking high | tools 7
+2026-12-26 21:02:27.504  INFO  req#3 done | openai-chat | tool calls 3 | prompt 1,349 | output 83 | cache 1,223 (90.7%, private endpoint) | TTFT 848 ms | total 1.6s | prefill 149.1 tok/s | decode 106.1 tok/s | mtp accepted 63/63 (100.0%)
+2026-12-26 21:02:27.528  INFO  req#4 started | openai-chat non-stream | 13 messages | max output 8,192 | thinking high | tools 7
+2026-12-26 21:02:29.529  INFO  throughput | 5.0s | prefill 190.0 tok/s (950 tok) | decode 43.2 tok/s (216 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 21:02:29.660  INFO  req#4 done | openai-chat | tool calls 2 | prompt 2,020 | output 68 | cache 1,431 (70.8%, private endpoint) | TTFT 1.6s | total 2.1s | prefill 371.3 tok/s | decode 123.0 tok/s | mtp accepted 50/54 (92.6%)
+2026-12-26 21:02:29.732  INFO  req#5 started | openai-chat non-stream | 16 messages | max output 8,192 | thinking high | tools 7
+2026-12-26 21:02:34.529  INFO  throughput | 5.0s | prefill 194.8 tok/s (974 tok) | decode 63.4 tok/s (317 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 21:02:39.529  INFO  throughput | 5.0s | decode 111.2 tok/s (556 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 21:02:42.178  INFO  req#5 done | openai-chat | tool calls 2 | prompt 3,061 | output 1,152 | cache 2,087 (68.2%, private endpoint) | TTFT 1.4s | total 12.5s | prefill 721.3 tok/s | decode 103.8 tok/s | mtp accepted 753/1,179 (63.9%)
+2026-12-26 21:02:42.241  INFO  req#6 started | openai-chat non-stream | 19 messages | max output 8,192 | thinking high | tools 7
+2026-12-26 21:02:44.529  INFO  throughput | 5.0s | prefill 186.4 tok/s (932 tok) | decode 77.0 tok/s (385 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 21:02:49.533  INFO  throughput | 5.0s | decode 115.9 tok/s (580 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 21:02:54.072  INFO  req#6 done | openai-chat | tool calls 1 | prompt 3,993 | output 1,206 | cache 3,061 (76.7%, response replay) | TTFT 1.3s | total 11.8s | prefill 720.4 tok/s | decode 114.4 tok/s | mtp accepted 806/1,206 (66.8%)
+2026-12-26 21:02:54.113  INFO  stopping | running and queued requests are cancelled
+2026-12-26 21:02:54.117  INFO  server stopped
