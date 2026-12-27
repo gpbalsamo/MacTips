@@ -1,0 +1,5 @@
+time,win_free_mb,wsl_avail_mb,swap_used_mb,gpu_mem_mib,disk_read_mb,disk_write_mb
+13:58:42,26255,58133,235,967,3,0
+13:58:48,10482,33615,235,7181,28584,0
+13:58:54,1874,13957,235,7181,57631,0
+13:58:54 GUARD STOP pid 52667: Windows free 1874 MB < 3000

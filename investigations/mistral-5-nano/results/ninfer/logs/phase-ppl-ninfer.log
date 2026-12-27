@@ -1,0 +1,15 @@
+15:23:13 ppl ninfer-text_docs: Windows free 45813 MB at start
+15:27:35 ppl ninfer-text_docs rc=0
+
+score rate: 61.7 tok/s
+report: "~/MacTips/investigations/mistral-5-nano/scripts/profiles/perplexity/NemoChonk-Nano-95B-A7B-Preview-MXFP4/mistral5/fp8-e4m3-r256/custom-text_docs.txt/custom/20261226-152328/report.json"
+15:28:29 ppl ninfer-text_fortran: Windows free 47093 MB at start
+15:34:29 ppl ninfer-text_fortran rc=0
+
+score rate: 67.8 tok/s
+report: "~/MacTips/investigations/mistral-5-nano/scripts/profiles/perplexity/NemoChonk-Nano-95B-A7B-Preview-MXFP4/mistral5/fp8-e4m3-r256/custom-text_fortran.txt/custom/20261226-152843/report.json"
+15:35:18 ppl ninfer-text_python: Windows free 55359 MB at start
+15:40:08 ppl ninfer-text_python rc=0
+
+score rate: 60.1 tok/s
+report: "~/MacTips/investigations/mistral-5-nano/scripts/profiles/perplexity/NemoChonk-Nano-95B-A7B-Preview-MXFP4/mistral5/fp8-e4m3-r256/custom-text_python.txt/custom/20261226-153532/report.json"

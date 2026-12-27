@@ -1,0 +1,28 @@
+21:02:10 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] Windows free 31656 MB at start
+21:02:10 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] server pid 140207; waiting for http://127.0.0.1:8083/health
+21:02:21 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] ready after 11s
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-08  r3     33s steps=6  runs=4  fixes=0 bad=0  escalated
+21:02:54 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] benchmark exit 0; stopping server
+21:02:59 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] done rc=0
+21:19:09 [nano-ninfer-graph-mtp1-32k-t06] Windows free 37910 MB at start
+21:19:09 [nano-ninfer-graph-mtp1-32k-t06] REFUSED: Windows free below 45000 MB after 15 min
+21:19:09 [inkling2-q8kxl-graph-32k-t06] Windows free 37903 MB at start
+21:19:09 [inkling2-q8kxl-graph-32k-t06] server pid 143120; waiting for http://127.0.0.1:8083/health
+21:19:18 [inkling2-q8kxl-graph-32k-t06] ready after 9s
+PASS  inkling2-q8kxl-graph-32k-t06 W1-01  r1    232s steps=12 runs=7  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  inkling2-q8kxl-graph-32k-t06 W1-01  r2    350s steps=14 runs=9  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  inkling2-q8kxl-graph-32k-t06 W1-01  r3    192s steps=12 runs=7  fixes=1 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  inkling2-q8kxl-graph-32k-t06 W1-02  r1     82s steps=8  runs=4  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-02  r2     81s steps=7  runs=3  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-02  r3    104s steps=7  runs=4  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-03  r1    549s steps=14 runs=8  fixes=0 bad=1  stable, conservative and accurate (last case max error 0.000 K)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-03  r2    474s steps=15 runs=9  fixes=3 bad=1  stable, conservative and accurate (last case max error 0.000 K)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-03  r3    552s steps=12 runs=7  fixes=0 bad=1  stable, conservative and accurate (last case max error 0.000 K)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-04  r1     32s steps=6  runs=5  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  inkling2-q8kxl-graph-32k-t06 W1-04  r2     48s steps=8  runs=7  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  inkling2-q8kxl-graph-32k-t06 W1-04  r3     58s steps=7  runs=6  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  inkling2-q8kxl-graph-32k-t06 W1-05  r1    141s steps=8  runs=5  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-05  r2    115s steps=8  runs=5  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+Terminated
+22:09:29 [inkling2-q8kxl-graph-32k-t06] benchmark exit 143; stopping server
+Terminated

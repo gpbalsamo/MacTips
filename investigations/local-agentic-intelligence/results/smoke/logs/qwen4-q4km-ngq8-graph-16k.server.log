@@ -1,0 +1,154 @@
+ninfer-serve ninfer-serve 2026-12-26.14+9fc22c8 | ~/llm/models/ninfer/qwen4-35b-a3b/Qwen4-35B-A3B-UD-Q4_K_M-ninfer-v3.ninfer --host 127.0.0.1 --port 8082 --stats-port 8083 --model-id qwen4-q4km-ngq8-graph-16k --max-context 16384 --max-concurrency 1 --host-cache-mib 256 --default-reasoning-effort high --thinking-answer-reserve 0 --spec none --expert-residency host --expert-cache-mib auto --expert-locked-mib 0 --cuda-graph --ngram-table ~/llm/models/ninfer/qwen4-35b-a3b/Qwen4-35B-A3B-ngram-table-Q8_0-ninfer-v3.ninfer 
+ninfer-serve: CUDA 13 backend
+2026-12-26 19:18:01.095  INFO  build 2026-12-26.14+9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+2026-12-26 19:18:01.098  INFO  starting engine
+2026-12-26 19:18:01.251  WARN  engine | Qwen4-35B-A3B: n-gram table gguf_q8_0, sha256 3d2a20b504be4f7f..., in place of the gguf_iq4_nl table the model names, sha256 cd720cc014676726...; its hash constants and geometry match the model's, its values are not checked
+2026-12-26 19:18:01.279  INFO  engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+2026-12-26 19:18:01.281  INFO  engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+2026-12-26 19:18:01.744  INFO  loading weights | 21.4 GiB
+2026-12-26 19:18:06.374  INFO  weights ready | 21.4 GiB | 4.6s | 4.63 GiB/s
+2026-12-26 19:18:08.387  INFO  CUDA graphs ready | 1.5s
+2026-12-26 19:18:08.387  INFO  engine | Qwen4-35B-A3B: 1 stage(s), prompt chunks of 1024 tokens, peer-prefill span cap 0 chunk(s) in spans of 16384 (739 MiB, expert groups), experts in host memory, n-gram table read from its table artifact, row cache capacity 0 MiB, state 22 MiB, snapshots 123 MiB, workspace 1466 MiB, expert cache 10435 MiB, CUDA Graphs 2 MiB
+2026-12-26 19:18:08.387  INFO  engine | Qwen4-35B-A3B: released 503 MiB of unused context memory until requests grow
+2026-12-26 19:18:08.387  INFO  engine | Qwen4-35B-A3B: rank 0 expert cache 10435.5 MiB (limit auto, elastic 4730.0 MiB, workspace loans 2477.4 MiB), 253.3 MiB free (CUDA), target 384 MiB
+2026-12-26 19:18:08.387  INFO  engine | Qwen4-35B-A3B: the CPU computes missing experts (8 pinned threads, avx-vnni; split by measured speeds)
+2026-12-26 19:18:08.390  INFO  engine ready | qwen4-35b-a3b | total 7.3s | weights 2.67 GiB | CUDA sync auto | driver WSL2 (WDDM)
+2026-12-26 19:18:08.390  INFO  capacity | KV 16,384 tokens, bf16, explicit | pages 0/0 | runtime 1.45 GiB | free 253.3 MiB
+2026-12-26 19:18:08.390  INFO  context cache | host images 256.0 MiB, shared pages | disk tier off | prefix cache file off | slots 1
+2026-12-26 19:18:08.906  INFO  warmup complete | 516 ms
+2026-12-26 19:18:08.907  INFO  listening on http://127.0.0.1:8082 | model qwen4-q4km-ngq8-graph-16k | auth disabled
+2026-12-26 19:18:08.907  INFO  webui http://127.0.0.1:8082/
+2026-12-26 19:18:08.907  INFO  api base http://127.0.0.1:8082/v1
+2026-12-26 19:18:09.574  INFO  req#1 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:18:13.909  INFO  throughput | 5.0s | prefill 38.2 tok/s (191 tok) | decode 27.2 tok/s (136 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:18.909  INFO  throughput | 5.0s | decode 45.0 tok/s (225 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:23.909  INFO  throughput | 5.0s | decode 47.6 tok/s (238 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:28.909  INFO  throughput | 5.0s | decode 48.4 tok/s (242 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:33.909  INFO  throughput | 5.0s | decode 50.6 tok/s (253 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:38.909  INFO  throughput | 5.0s | decode 48.2 tok/s (241 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:43.909  INFO  throughput | 5.0s | decode 51.8 tok/s (259 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:48.909  INFO  throughput | 5.0s | decode 50.2 tok/s (251 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:53.756  INFO  req#1 done | openai-chat | stop token | prompt 191 | output 2,069 | cache 0 (0.0%) | TTFT 1.2s | total 44.2s | prefill 156.3 tok/s | decode 48.1 tok/s
+2026-12-26 19:18:53.909  INFO  throughput | 5.0s | decode 44.8 tok/s (224 tok) | running 0 | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:18:53.927  INFO  req#2 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:18:58.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 48.2 tok/s (241 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:03.909  INFO  throughput | 5.0s | decode 53.0 tok/s (265 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:08.909  INFO  throughput | 5.0s | decode 53.4 tok/s (267 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:13.909  INFO  throughput | 5.0s | decode 53.0 tok/s (265 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:18.909  INFO  throughput | 5.0s | decode 52.6 tok/s (263 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:23.909  INFO  throughput | 5.0s | decode 54.0 tok/s (270 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:28.913  INFO  throughput | 5.0s | decode 49.0 tok/s (245 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:33.824  INFO  req#2 done | openai-chat | stop token | prompt 191 | output 2,069 | cache 185 (96.9%, turn closure) | TTFT 81.4 ms | total 39.9s | prefill 132.9 tok/s | decode 51.9 tok/s
+2026-12-26 19:19:33.909  INFO  throughput | 5.0s | decode 50.6 tok/s (253 tok) | running 0 | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:33.917  INFO  req#3 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:19:38.913  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 51.0 tok/s (255 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:43.909  INFO  throughput | 5.0s | decode 53.4 tok/s (267 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:48.909  INFO  throughput | 5.0s | decode 53.8 tok/s (269 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:53.909  INFO  throughput | 5.0s | decode 52.6 tok/s (263 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:19:58.909  INFO  throughput | 5.0s | decode 52.4 tok/s (262 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:03.909  INFO  throughput | 5.0s | decode 53.2 tok/s (266 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:08.909  INFO  throughput | 5.0s | decode 51.6 tok/s (258 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:13.328  INFO  req#3 done | openai-chat | stop token | prompt 191 | output 2,069 | cache 185 (96.9%, turn closure) | TTFT 42.4 ms | total 39.4s | prefill 160.1 tok/s | decode 52.5 tok/s
+2026-12-26 19:20:13.470  INFO  req#4 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:20:13.909  INFO  throughput | 5.0s | decode 45.8 tok/s (229 tok) | running 1 (prefill 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:18.909  INFO  throughput | 5.0s | prefill 91.6 tok/s (458 tok) | decode 41.6 tok/s (208 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:23.909  INFO  throughput | 5.0s | decode 54.4 tok/s (272 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:28.909  INFO  throughput | 5.0s | decode 52.8 tok/s (264 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:33.909  INFO  throughput | 5.0s | decode 51.4 tok/s (257 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:35.811  INFO  req#4 done | openai-chat | stop token | prompt 458 | output 1,099 | cache 0 (0.0%) | TTFT 1.4s | total 22.3s | prefill 339.3 tok/s | decode 52.4 tok/s
+2026-12-26 19:20:35.905  INFO  req#5 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:20:38.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 51.2 tok/s (256 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:43.909  INFO  throughput | 5.0s | decode 53.2 tok/s (266 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:48.909  INFO  throughput | 5.0s | decode 53.8 tok/s (269 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:53.909  INFO  throughput | 5.0s | decode 51.6 tok/s (258 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:20:56.676  INFO  req#5 done | openai-chat | stop token | prompt 458 | output 1,099 | cache 452 (98.7%, turn closure) | TTFT 50.9 ms | total 20.8s | prefill 171.5 tok/s | decode 53.0 tok/s
+2026-12-26 19:20:56.773  INFO  req#6 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:20:58.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 51.2 tok/s (256 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:03.909  INFO  throughput | 5.0s | decode 54.4 tok/s (272 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:08.909  INFO  throughput | 5.0s | decode 53.8 tok/s (269 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:13.913  INFO  throughput | 5.0s | decode 52.6 tok/s (263 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:17.434  INFO  req#6 done | openai-chat | stop token | prompt 458 | output 1,099 | cache 452 (98.7%, turn closure) | TTFT 38.1 ms | total 20.7s | prefill 163.3 tok/s | decode 53.2 tok/s
+2026-12-26 19:21:17.521  INFO  req#7 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:21:18.909  INFO  throughput | 5.0s | prefill 48.6 tok/s (243 tok) | decode 41.2 tok/s (206 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:23.909  INFO  throughput | 5.0s | decode 51.6 tok/s (258 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:24.400  INFO  req#7 done | openai-chat | stop token | prompt 243 | output 304 | cache 0 (0.0%) | TTFT 995 ms | total 6.9s | prefill 246.7 tok/s | decode 51.5 tok/s
+2026-12-26 19:21:24.406  INFO  req#8 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:21:28.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 53.6 tok/s (268 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:30.100  INFO  req#8 done | openai-chat | stop token | prompt 243 | output 304 | cache 237 (97.5%, turn closure) | TTFT 48.9 ms | total 5.7s | prefill 190.7 tok/s | decode 53.7 tok/s
+2026-12-26 19:21:30.104  INFO  req#9 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:21:33.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 53.2 tok/s (266 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:35.787  INFO  req#9 done | openai-chat | stop token | prompt 243 | output 304 | cache 237 (97.5%, turn closure) | TTFT 29.7 ms | total 5.7s | prefill 212.3 tok/s | decode 53.6 tok/s
+2026-12-26 19:21:35.797  INFO  req#10 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:21:38.913  INFO  throughput | 5.0s | prefill 85.9 tok/s (430 tok) | decode 38.4 tok/s (192 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:43.909  INFO  throughput | 5.0s | decode 53.0 tok/s (265 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:48.909  INFO  throughput | 5.0s | decode 50.0 tok/s (250 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:53.909  INFO  throughput | 5.0s | decode 51.4 tok/s (257 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:21:55.172  INFO  req#10 done | openai-chat | stop token | prompt 430 | output 928 | cache 0 (0.0%) | TTFT 1.3s | total 19.4s | prefill 321.6 tok/s | decode 51.4 tok/s
+2026-12-26 19:21:55.261  INFO  req#11 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:21:58.910  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 51.6 tok/s (258 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:03.909  INFO  throughput | 5.0s | decode 52.6 tok/s (263 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:08.909  INFO  throughput | 5.0s | decode 49.8 tok/s (249 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:13.243  INFO  req#11 done | openai-chat | stop token | prompt 430 | output 928 | cache 424 (98.6%, turn closure) | TTFT 44.4 ms | total 18.0s | prefill 174.0 tok/s | decode 51.7 tok/s
+2026-12-26 19:22:13.321  INFO  req#12 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:22:13.910  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 50.0 tok/s (250 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:18.909  INFO  throughput | 5.0s | decode 53.4 tok/s (267 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:23.909  INFO  throughput | 5.0s | decode 47.2 tok/s (236 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:28.909  INFO  throughput | 5.0s | decode 45.8 tok/s (229 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:32.250  INFO  req#12 done | openai-chat | stop token | prompt 430 | output 928 | cache 424 (98.6%, turn closure) | TTFT 42.9 ms | total 18.9s | prefill 150.2 tok/s | decode 49.1 tok/s
+2026-12-26 19:22:32.337  INFO  req#13 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:22:33.909  INFO  throughput | 5.0s | prefill 41.8 tok/s (209 tok) | decode 40.4 tok/s (202 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:38.909  INFO  throughput | 5.0s | decode 51.2 tok/s (256 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:43.909  INFO  throughput | 5.0s | decode 54.2 tok/s (271 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:48.909  INFO  throughput | 5.0s | decode 54.0 tok/s (270 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:53.909  INFO  throughput | 5.0s | decode 52.4 tok/s (262 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:22:58.909  INFO  throughput | 5.0s | decode 52.4 tok/s (262 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:03.909  INFO  throughput | 5.0s | decode 52.6 tok/s (263 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:08.909  INFO  throughput | 5.0s | decode 51.0 tok/s (255 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:13.909  INFO  throughput | 5.0s | decode 51.6 tok/s (258 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:16.264  INFO  req#13 done | openai-chat | stop token | prompt 209 | output 2,246 | cache 0 (0.0%) | TTFT 899 ms | total 43.9s | prefill 234.2 tok/s | decode 52.2 tok/s
+2026-12-26 19:23:16.345  INFO  req#14 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:23:18.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 49.8 tok/s (249 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:23.909  INFO  throughput | 5.0s | decode 53.0 tok/s (265 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:28.909  INFO  throughput | 5.0s | decode 53.2 tok/s (266 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:33.909  INFO  throughput | 5.0s | decode 52.6 tok/s (263 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:38.909  INFO  throughput | 5.0s | decode 52.8 tok/s (264 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:43.909  INFO  throughput | 5.0s | decode 51.6 tok/s (258 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:48.909  INFO  throughput | 5.0s | decode 49.0 tok/s (245 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:53.909  INFO  throughput | 5.0s | decode 46.2 tok/s (231 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:23:58.909  INFO  throughput | 5.0s | decode 47.0 tok/s (235 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:00.734  INFO  req#14 done | openai-chat | stop token | prompt 209 | output 2,246 | cache 203 (97.1%, turn closure) | TTFT 44.9 ms | total 44.4s | prefill 170.8 tok/s | decode 50.6 tok/s
+2026-12-26 19:24:00.811  INFO  req#15 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:24:03.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 46.8 tok/s (234 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:08.909  INFO  throughput | 5.0s | decode 47.4 tok/s (237 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:13.909  INFO  throughput | 5.0s | decode 48.6 tok/s (243 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:18.909  INFO  throughput | 5.0s | decode 48.4 tok/s (242 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:23.909  INFO  throughput | 5.0s | decode 47.8 tok/s (239 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:28.909  INFO  throughput | 5.0s | decode 47.4 tok/s (237 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:33.909  INFO  throughput | 5.0s | decode 46.8 tok/s (234 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:38.909  INFO  throughput | 5.0s | decode 44.8 tok/s (224 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:43.909  INFO  throughput | 5.0s | decode 47.2 tok/s (236 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:48.197  INFO  req#15 done | openai-chat | stop token | prompt 209 | output 2,246 | cache 203 (97.1%, turn closure) | TTFT 73.1 ms | total 47.4s | prefill 85.4 tok/s | decode 47.4 tok/s
+2026-12-26 19:24:48.272  INFO  req#16 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:24:48.909  INFO  throughput | 5.0s | decode 41.2 tok/s (206 tok) | running 1 (prefill 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:53.913  INFO  throughput | 5.0s | prefill 21.4 tok/s (107 tok) | decode 45.4 tok/s (227 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:24:58.214  INFO  req#16 done | openai-chat | stop token | prompt 107 | output 436 | cache 0 (0.0%) | TTFT 847 ms | total 9.9s | prefill 127.3 tok/s | decode 47.8 tok/s
+2026-12-26 19:24:58.226  INFO  req#17 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:24:58.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 47.6 tok/s (238 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:03.909  INFO  throughput | 5.0s | decode 49.6 tok/s (248 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:07.247  INFO  req#17 done | openai-chat | stop token | prompt 107 | output 436 | cache 101 (94.4%, turn closure) | TTFT 109 ms | total 9.0s | prefill 59.5 tok/s | decode 48.8 tok/s
+2026-12-26 19:25:07.257  INFO  req#18 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:25:08.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 48.0 tok/s (240 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:13.909  INFO  throughput | 5.0s | decode 49.4 tok/s (247 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:16.113  INFO  req#18 done | openai-chat | stop token | prompt 107 | output 436 | cache 101 (94.4%, turn closure) | TTFT 45.4 ms | total 8.9s | prefill 160.9 tok/s | decode 49.4 tok/s
+2026-12-26 19:25:16.119  INFO  req#19 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:25:18.909  INFO  throughput | 5.0s | prefill 21.4 tok/s (107 tok) | decode 41.2 tok/s (206 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:23.556  INFO  req#19 done | openai-chat | stop token | prompt 107 | output 318 | cache 0 (0.0%) | TTFT 725 ms | total 7.4s | prefill 147.8 tok/s | decode 47.2 tok/s
+2026-12-26 19:25:23.575  INFO  req#20 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:25:23.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 46.8 tok/s (234 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:28.909  INFO  throughput | 5.0s | decode 46.6 tok/s (233 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:30.454  INFO  req#20 done | openai-chat | stop token | prompt 107 | output 318 | cache 101 (94.4%, turn closure) | TTFT 51.2 ms | total 6.9s | prefill 135.4 tok/s | decode 46.4 tok/s
+2026-12-26 19:25:30.461  INFO  req#21 started | openai-chat stream | 1 message | max output 6,144 | thinking high
+2026-12-26 19:25:33.909  INFO  throughput | 5.0s | prefill 1.2 tok/s (6 tok) | decode 45.4 tok/s (227 tok) | running 1 (decode-ready 1) | batch 1.00 | host 0.0% (0 us)
+2026-12-26 19:25:37.406  INFO  req#21 done | openai-chat | stop token | prompt 107 | output 318 | cache 101 (94.4%, turn closure) | TTFT 40.3 ms | total 6.9s | prefill 168.7 tok/s | decode 45.9 tok/s
+2026-12-26 19:25:37.449  INFO  stopping | running and queued requests are cancelled
+2026-12-26 19:25:37.450  INFO  server stopped

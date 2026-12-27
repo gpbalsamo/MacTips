@@ -1,0 +1,10 @@
+09:19:58 [nano-ninfer-graph-mtp1-32k-t06] Windows free 46810 MB at start
+09:19:58 [nano-ninfer-graph-mtp1-32k-t06] server pid 177982; waiting for http://127.0.0.1:8083/health
+09:20:19 [nano-ninfer-graph-mtp1-32k-t06] SERVER EXITED during load (exit 0)
+09:20:15 GUARD STOP pid 177982: Windows free 1022 MB < 3000
+2026-12-27 09:20:15.400  INFO  listening on http://127.0.0.1:8082 | model nano-ninfer-graph-mtp1-32k-t06 | auth disabled
+2026-12-27 09:20:15.400  INFO  webui http://127.0.0.1:8082/
+2026-12-27 09:20:15.400  INFO  api base http://127.0.0.1:8082/v1
+2026-12-27 09:20:15.406  INFO  stopping | running and queued requests are cancelled
+2026-12-27 09:20:15.414  INFO  server stopped
+NANO W1 DONE

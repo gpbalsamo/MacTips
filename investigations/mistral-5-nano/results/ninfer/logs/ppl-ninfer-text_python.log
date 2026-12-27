@@ -1,0 +1,43 @@
+ninfer-perplexity: CUDA 13 backend
+build 9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+starting engine
+engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+loading weights | 50.0 GiB
+weights ready | 50.0 GiB | 11.1s | 4.51 GiB/s
+CUDA graphs ready | 434 ms
+engine | Mistral 5, 1 sequences, 1024 prompt rows layer by layer in spans of 2048, 64 MiB state, 2047 MiB expert cache
+engine | Mistral 5: host experts 43940 MiB pinned, 1756 MiB outside the pinned block (pinned up to what Windows lets this process pin for each GPU, 48038 MiB, less 4096 MiB for other pins)
+engine | Mistral 5: missing experts split between copies and 8 threads (by measured speeds)
+engine ready | NemoChonk Nano 95B A7B Preview MXFP4 | total 13.4s | weights 7.06 GiB | CUDA sync auto | driver WSL2 (WDDM)
+preparing corpus
+corpus ready | 1 streams | 16,481 input tokens | 16,480 scored tokens | 16 windows | 3.19 ms
+scoring | 1 streams | 16,480 tokens | 16 windows
+scoring | 2,047/16,480 tokens | 1/16 windows | PPL 2.0788 | 118.1 tok/s | elapsed 17.3s | ETA 2m 2.2s
+scoring | 3,071/16,480 tokens | 2/16 windows | PPL 2.3556 | 87.7 tok/s | elapsed 35.0s | ETA 2m 32.9s
+scoring | 4,095/16,480 tokens | 3/16 windows | PPL 2.4894 | 77.1 tok/s | elapsed 53.1s | ETA 2m 40.5s
+scoring | 5,119/16,480 tokens | 4/16 windows | PPL 2.2732 | 72.0 tok/s | elapsed 1m 11.1s | ETA 2m 37.7s
+scoring | 6,143/16,480 tokens | 5/16 windows | PPL 2.2296 | 69.3 tok/s | elapsed 1m 28.7s | ETA 2m 29.2s
+scoring | 7,167/16,480 tokens | 6/16 windows | PPL 2.3254 | 67.3 tok/s | elapsed 1m 46.5s | ETA 2m 18.4s
+scoring | 8,191/16,480 tokens | 7/16 windows | PPL 2.2251 | 65.8 tok/s | elapsed 2m 4.5s | ETA 2m 6.0s
+scoring | 9,215/16,480 tokens | 8/16 windows | PPL 2.1079 | 64.8 tok/s | elapsed 2m 22.3s | ETA 1m 52.2s
+scoring | 10,239/16,480 tokens | 9/16 windows | PPL 2.0905 | 64.0 tok/s | elapsed 2m 40.0s | ETA 1m 37.5s
+scoring | 11,263/16,480 tokens | 10/16 windows | PPL 2.0772 | 63.8 tok/s | elapsed 2m 56.5s | ETA 1m 21.8s
+scoring | 12,287/16,480 tokens | 11/16 windows | PPL 2.0141 | 64.3 tok/s | elapsed 3m 11.1s | ETA 1m 5.2s
+scoring | 13,311/16,480 tokens | 12/16 windows | PPL 2.0127 | 64.1 tok/s | elapsed 3m 27.5s | ETA 49.4s
+scoring | 14,335/16,480 tokens | 13/16 windows | PPL 2.0220 | 63.7 tok/s | elapsed 3m 45.0s | ETA 33.7s
+scoring | 15,359/16,480 tokens | 14/16 windows | PPL 2.0397 | 63.5 tok/s | elapsed 4m 1.9s | ETA 17.7s
+scoring | 16,383/16,480 tokens | 15/16 windows | PPL 2.0254 | 63.4 tok/s | elapsed 4m 18.3s | ETA 1.5s
+scoring | 16,480/16,480 tokens | 16/16 windows | PPL 2.0214 | 60.1 tok/s | elapsed 4m 34.4s | ETA 0 us
+[1/1] text_python.txt | 16,480 scored tokens | PPL 2.02141 | 4m 34.4s
+scoring complete | 16,480 tokens | 16 windows | PPL 2.02141 | 4m 34.4s | 60.1 tok/s
+Perplexity result
+artifact: NemoChonk Nano 95B A7B Preview MXFP4
+kv: fp8-e4m3-r256, corpus: custom-text_python.txt / custom, context/stride: 2048/1024
+
+domain                            tokens        mean_nll             ppl
+custom                             16480        0.703797        2.021413
+overall                            16480        0.703797        2.021413
+
+score rate: 60.1 tok/s
+report: "~/MacTips/investigations/mistral-5-nano/scripts/profiles/perplexity/NemoChonk-Nano-95B-A7B-Preview-MXFP4/mistral5/fp8-e4m3-r256/custom-text_python.txt/custom/20261226-153532/report.json"

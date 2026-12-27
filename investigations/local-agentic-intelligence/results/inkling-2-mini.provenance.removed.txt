@@ -1,0 +1,2 @@
+2026-12-26 17:30:18 WaveCut/Inkling-2-Mini-UD-Q8_K_XL-NInfer-all@aba677f9404cf9f371c58045ed66ec27861187c0 Inkling-2-Mini-UD-Q8_K_XL-ninfer-v3.ninfer 20471680000 bytes sha256 fcde98ae9d2cebe3c167d6256784e4bd2f7b568d3ee54bd8c02315872a84bbaa
+Inkling-2-Mini-UD-Q8_K_XL-ninfer-v3.ninfer: OK

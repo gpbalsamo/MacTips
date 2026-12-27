@@ -1,0 +1,34 @@
+14:37:08 [llamacpp-b13559-q8-mmap-16k] Windows free 47663 MB at start
+14:37:08 [llamacpp-b13559-q8-mmap-16k] server pid 68277; waiting for http://127.0.0.1:8081/health
+14:37:29 [llamacpp-b13559-q8-mmap-16k] ready after 21s
+FAIL  llamacpp-b13559-q8-mmap-16k fortran_thomas         r1     8.8s tok=None None tok/s finish=None  no fortran block
+Traceback (most recent call last):
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 512, in <module>
+    main()
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 478, in main
+    res = chat(args, prompt)
+          ^^^^^^^^^^^^^^^^^^
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 430, in chat
+    for raw in urllib.request.urlopen(req, timeout=args.timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+14:37:38 [llamacpp-b13559-q8-mmap-16k] benchmark exit 1; stopping server
+14:37:36 GUARD STOP pid 68277: Windows free 1487 MB < 3000
+14:37:43 [llamacpp-b13559-q8-mmap-16k] done rc=5

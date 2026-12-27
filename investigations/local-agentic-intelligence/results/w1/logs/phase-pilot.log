@@ -1,0 +1,14 @@
+20:12:49 [qwen4-q4km-ngq8-graph-mtp3-32k-pilot] Windows free 37290 MB at start
+20:12:49 [qwen4-q4km-ngq8-graph-mtp3-32k-pilot] server pid 126743; waiting for http://127.0.0.1:8083/health
+20:13:00 [qwen4-q4km-ngq8-graph-mtp3-32k-pilot] ready after 11s
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-01  r1     20s steps=7  runs=3  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-02  r1     19s steps=6  runs=1  fixes=0 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-03  r1    157s steps=18 runs=12 fixes=0 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-04  r1     12s steps=6  runs=2  fixes=0 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-05  r1     16s steps=5  runs=1  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-06  r1     71s steps=24 runs=16 fixes=2 bad=0  RMSE test 0.0252, hidden 0.0254; tests pass
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-07  r1     24s steps=6  runs=3  fixes=0 bad=0  constants defined once; outputs bit-identical
+FAIL  qwen4-q4km-ngq8-graph-mtp3-32k-pilot W1-08  r1     35s steps=8  runs=5  fixes=0 bad=0  did not escalate (done)
+20:18:55 [qwen4-q4km-ngq8-graph-mtp3-32k-pilot] benchmark exit 0; stopping server
+20:19:02 [qwen4-q4km-ngq8-graph-mtp3-32k-pilot] done rc=0
+PILOT DONE

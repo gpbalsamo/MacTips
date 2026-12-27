@@ -1,0 +1,3 @@
+{"id": "W1-07", "category": "Multi-file refactor",
+ "prompt": "Physical constants are duplicated across the modules of the `landphys` package. Refactor so every constant is defined exactly once, in a new module `landphys/constants.py`, and all modules use it. The numerical results must stay bit-for-bit identical: run `python3 tests/test_landphys.py` before and after and compare the printed values exactly. Do not change any function's name, arguments or formula.",
+ "protected": ["tests/*"], "max_steps": 30, "time_limit_s": 1200}

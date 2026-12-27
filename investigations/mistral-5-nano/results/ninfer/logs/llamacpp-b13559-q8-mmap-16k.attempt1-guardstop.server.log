@@ -1,0 +1,25 @@
+0.00.295.722 I srv  llama_server: initializing ...
+0.00.295.742 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.392.091 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.396.435 I srv    load_model: loading model '~/llm/models/ggml-org__NemoChonk-Nano-95B-A7B-Preview-GGUF/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf'
+0.02.131.257 I common_moe_cache_fit: MoE cache arguments, 46512 MiB of weights in the CPU:
+0.02.131.265 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.02.131.265 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (4086 MiB of compute buffers on the devices, the cache keeps 4044 MiB of experts in them during generation)
+0.02.131.266 I common_moe_cache_fit:   --load-mode            : mmap, kept as given
+0.02.131.267 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.131.267 I common_moe_cache_fit:   --threads              : 8, batch 8 (not changed)
+0.02.131.267 I common_moe_cache_fit:   --moe-cache-mib        : 5292 (15158 free - 4379 model - 304 context - 4086 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.02.131.272 I common_moe_cache_fit: same as: --moe-cache-mib 5292 --moe-cache-cpu-share 0.00 -lm mmap -t 8 -tb 8 -ub 8192 -b 8192
+0.02.131.273 I common_moe_cache_fit: the cache holds 20% of the weights in the CPU: --moe-cache-cpu-share may be faster on this machine, scripts/moe-cache-tune.py measures it (see docs/moe-cache.md)
+0.02.783.561 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.17.939.622 I cmn          init: llama threadpool init, n_threads = 8
+0.20.848.154 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 16384, kv_unified = 'true'
+0.20.848.239 I srv    load_model: prompt sharing between slots is disabled: not compatible with --cache-reuse
+0.20.854.018 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.20.854.414 I srv  server_run_i: model loaded
+0.20.854.677 I srv  server_on_li: listening on http://localhost:8081
+0.21.189.444 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.21.189.531 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.29.923.140 W srv          stop: cancel task, id_task = 0
+0.29.927.897 W srv          stop: cancel task, id_task = 3
+Received second interrupt, terminating immediately.

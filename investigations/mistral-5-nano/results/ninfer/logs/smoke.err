@@ -1,0 +1,76 @@
+ninfer: CUDA 13 backend
+build 9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+starting engine
+engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+loading weights | 51.7 GiB
+  loading weights 80.7% | 41.7 GiB/51.7 GiB | 4.16 GiB/s | ETA 2.4s
+weights ready | 51.7 GiB | 16.3s | 3.17 GiB/s
+engine | CUDA Graphs off: host or disk experts decode eagerly under WDDM (--cuda-graph keeps the graphs)
+CUDA graphs ready | 342 ms
+engine | Mistral 5, 1 sequences, 512 prompt rows, 57 MiB state, 2047 MiB expert cache
+engine | Mistral 5: host experts 42405 MiB pinned, 3291 MiB outside the pinned block (pinned up to what Windows lets this process pin for each GPU, 48038 MiB, less 5632 MiB for other pins); 3291 MiB of them copied from host memory the host would not lock instead
+engine | Mistral 5: missing experts split between copies and 8 threads (by measured speeds)
+engine ready | NemoChonk Nano 95B A7B Preview MXFP4 | total 18.4s | weights 5.56 GiB | CUDA sync auto | driver WSL2 (WDDM)
+I need respond only city name. Capital France Paris. Respond Paris. Ensure no extra.
+phase       detail                      elapsed/progress
+prepare     render/preprocess              1.21 ms
+generate    vision                            0 us
+generate    text prefill                      1.4s
+generate    decode                          755 ms
+generate    total                             2.2s
+summary     sampling                  greedy (temperature 0)
+summary     finish reason             stop-token
+summary     prompt tokens             29
+summary     reused prompt tokens      0
+summary     generated tokens          22
+summary     model elapsed             2.2s
+summary     prefill speed             20.2 tok/s
+summary     decode speed              27.8 tok/s
+summary     throughput (overall)      10.1 tok/s
+summary     device                    0
+summary     max context               512
+summary     KV capacity policy        explicit
+summary     KV capacity               512
+summary     KV page groups            0 / 0
+summary     gpu weights used          5.56 GiB / 5.56 GiB
+summary     gpu sequence used         56.8 MiB / 56.8 MiB
+summary     kv cache dtype            fp8-e4m3-row256
+summary     kv cache payload          56.8 MiB
+summary     gpu workspace peak        3.49 GiB / 3.49 GiB
+summary     runtime reservation       5.55 GiB
+summary     free after weights        9.24 GiB
+summary     free after startup        3.54 GiB
+summary     KV capacity headroom      0 B
+summary     planned slack             0 B
+summary     CUDA Graph allowance      0 B
+summary     CUDA Graph used           0 B
+summary     planned device total      11.1 GiB
+summary     gpu expert cache          2.00 GiB
+summary     expert slots              1664
+summary     expert hits               15.6%
+summary     expert CPU routes         23.0%
+summary     expert transfers          14012.2 MiB, 1886 admitted
+	Command being timed: "~/llm/ninfer/pkg/ninfer-linux-x64-cuda13.4-sm75-80-86-89-120a-9fc22c823b7b/ninfer ~/llm/models/ninfer/NemoChonk-Nano-95B-A7B-Preview-MXFP4-ninferall-v4.ninfer --expert-residency host --expert-cache-mib 2048 --max-context 512 --reasoning-effort low --max-new 80 --temperature 0 --spec none --prompt What is the capital of France? Reply with only the city name."
+	User time (seconds): 22.58
+	System time (seconds): 73.25
+	Percent of CPU this job got: 410%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 49210468
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 148
+	Minor (reclaiming a frame) page faults: 2780121
+	Voluntary context switches: 38882
+	Involuntary context switches: 1151
+	Swaps: 0
+	File system inputs: 108467080
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

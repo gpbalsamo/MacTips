@@ -1,0 +1,21 @@
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_thomas         r1    53.6s tok=2303 44.94 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_thomas         r2    50.6s tok=2303 45.6 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_thomas         r3    50.7s tok=2303 45.57 tok/s finish=stop  relative residual 2.12e-15
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_conservation   r1    24.6s tok=976 44.13 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_conservation   r2    22.2s tok=976 44.16 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_conservation   r3    22.2s tok=976 44.11 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_index_bug      r1     7.2s tok=211 42.62 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_index_bug      r2     4.9s tok=211 43.75 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-graph-lm fortran_index_bug      r3     5.0s tok=211 42.52 tok/s finish=stop  answer '10' (expected 10)
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_bucket_leak     r1    23.8s tok=924 43.35 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_bucket_leak     r2    21.3s tok=924 43.59 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_bucket_leak     r3    21.4s tok=924 43.44 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_upwind          r1    36.6s tok=1502 43.85 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_upwind          r2    34.6s tok=1502 43.53 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-graph-lm python_upwind          r3    34.3s tok=1502 43.92 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_latent_heat     r1     6.0s tok=181 43.47 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_latent_heat     r2     4.0s tok=181 45.84 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_latent_heat     r3     3.9s tok=181 47.39 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_cfl             r1     4.1s tok=94 41.29 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_cfl             r2     2.1s tok=94 45.13 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  ninfer-cauto-nomtp-16k-graph-lm reason_cfl             r3     2.1s tok=94 46.68 tok/s finish=stop  answer '83.3' (expected 83.3)

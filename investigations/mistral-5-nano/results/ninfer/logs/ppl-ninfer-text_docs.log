@@ -1,0 +1,42 @@
+ninfer-perplexity: CUDA 13 backend
+build 9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+starting engine
+engine | device profile nvidia-geforce-rtx-5060-ti-sm120: 347 routed keys (built in: RTX 5060 Ti at 180 W, 2026-11-23; ternary small-T 33-64 columns at 180 W, 2026-11-28; hyper-connection reads, routed BF16 and MXFP8 rows, PTQ1_0 matrix tiles at 180 W, 2026-12-07; gguf_projection, moe_route, q6_head keys at 180 W, 2026-12-14; gguf_grouped_columns keys at 180 W, 2026-12-15; fractional_q4, gguf_matrix, gguf_moe_matrix, gguf_vector, nvfp4_general_mid, nvfp4_general_prefill keys at 180 W, 2026-12-23; two full calibrations with CUDA 13.4 at 180 W, 2026-12-24; gguf_moe_columns keys at 180 W, 2026-12-26; 9 keys from three runs at 180 W on an 8 GB card, 2026-12-26)
+engine | device profile lacks 1 of the 348 route keys that ninfer-calibrate measures; they keep the compiled routes
+loading weights | 50.0 GiB
+  loading weights 90.7% | 45.3 GiB/50.0 GiB | 4.53 GiB/s | ETA 1.0s
+weights ready | 50.0 GiB | 13.1s | 3.82 GiB/s
+CUDA graphs ready | 545 ms
+engine | Mistral 5, 1 sequences, 1024 prompt rows layer by layer in spans of 2048, 64 MiB state, 2047 MiB expert cache
+engine | Mistral 5: host experts 43940 MiB pinned, 1756 MiB outside the pinned block (pinned up to what Windows lets this process pin for each GPU, 48038 MiB, less 4096 MiB for other pins)
+engine | Mistral 5: missing experts split between copies and 8 threads (by measured speeds)
+engine ready | NemoChonk Nano 95B A7B Preview MXFP4 | total 15.3s | weights 7.06 GiB | CUDA sync auto | driver WSL2 (WDDM)
+preparing corpus
+corpus ready | 1 streams | 15,121 input tokens | 15,120 scored tokens | 14 windows | 11.0 ms
+scoring | 1 streams | 15,120 tokens | 14 windows
+scoring | 2,047/15,120 tokens | 1/14 windows | PPL 3.0538 | 117.4 tok/s | elapsed 17.4s | ETA 1m 51.3s
+scoring | 3,071/15,120 tokens | 2/14 windows | PPL 3.2489 | 88.4 tok/s | elapsed 34.8s | ETA 2m 16.4s
+scoring | 4,095/15,120 tokens | 3/14 windows | PPL 3.6354 | 78.6 tok/s | elapsed 52.1s | ETA 2m 20.3s
+scoring | 5,119/15,120 tokens | 4/14 windows | PPL 3.8613 | 73.2 tok/s | elapsed 1m 9.9s | ETA 2m 16.6s
+scoring | 6,143/15,120 tokens | 5/14 windows | PPL 3.9945 | 70.0 tok/s | elapsed 1m 27.7s | ETA 2m 8.2s
+scoring | 7,167/15,120 tokens | 6/14 windows | PPL 4.2225 | 67.6 tok/s | elapsed 1m 46.1s | ETA 1m 57.7s
+scoring | 8,191/15,120 tokens | 7/14 windows | PPL 4.5737 | 66.0 tok/s | elapsed 2m 4.1s | ETA 1m 45.0s
+scoring | 9,215/15,120 tokens | 8/14 windows | PPL 4.6714 | 65.0 tok/s | elapsed 2m 21.7s | ETA 1m 30.8s
+scoring | 10,239/15,120 tokens | 9/14 windows | PPL 4.7011 | 64.3 tok/s | elapsed 2m 39.2s | ETA 1m 15.9s
+scoring | 11,263/15,120 tokens | 10/14 windows | PPL 4.6963 | 63.7 tok/s | elapsed 2m 56.7s | ETA 1m 0.5s
+scoring | 12,287/15,120 tokens | 11/14 windows | PPL 4.7399 | 63.3 tok/s | elapsed 3m 14.2s | ETA 44.8s
+scoring | 13,311/15,120 tokens | 12/14 windows | PPL 4.7925 | 63.1 tok/s | elapsed 3m 31.1s | ETA 28.7s
+scoring | 14,335/15,120 tokens | 13/14 windows | PPL 4.8262 | 62.9 tok/s | elapsed 3m 47.8s | ETA 12.5s
+scoring | 15,120/15,120 tokens | 14/14 windows | PPL 4.8364 | 61.7 tok/s | elapsed 4m 5.1s | ETA 0 us
+[1/1] text_docs.txt | 15,120 scored tokens | PPL 4.83645 | 4m 5.1s
+scoring complete | 15,120 tokens | 14 windows | PPL 4.83645 | 4m 5.1s | 61.7 tok/s
+Perplexity result
+artifact: NemoChonk Nano 95B A7B Preview MXFP4
+kv: fp8-e4m3-r256, corpus: custom-text_docs.txt / custom, context/stride: 2048/1024
+
+domain                            tokens        mean_nll             ppl
+custom                             15120        1.576181        4.836450
+overall                            15120        1.576181        4.836450
+
+score rate: 61.7 tok/s
+report: "~/MacTips/investigations/mistral-5-nano/scripts/profiles/perplexity/NemoChonk-Nano-95B-A7B-Preview-MXFP4/mistral5/fp8-e4m3-r256/custom-text_docs.txt/custom/20261226-152328/report.json"

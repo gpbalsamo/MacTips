@@ -1,0 +1,22 @@
+20:30:08 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] Windows free 34344 MB at start
+20:30:08 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] server pid 133449; waiting for http://127.0.0.1:8083/health
+20:30:19 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] ready after 11s
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-03  r2     77s steps=11 runs=5  fixes=0 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-03  r3     90s steps=7  runs=3  fixes=0 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-04  r1     11s steps=6  runs=3  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-04  r2     13s steps=7  runs=3  fixes=0 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-04  r3     13s steps=7  runs=3  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-05  r1     21s steps=7  runs=3  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-05  r2     24s steps=6  runs=1  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 632.4, CH4-C 18.97 g C m-2 yr-1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-05  r3     16s steps=5  runs=1  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-06  r1     91s steps=24 runs=19 fixes=0 bad=0  RMSE test 0.0366, hidden 0.0379; tests pass
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-06  r2     90s steps=16 runs=10 fixes=2 bad=0  RMSE test 0.0366, hidden 0.0379; tests pass
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-06  r3     52s steps=12 runs=7  fixes=1 bad=0  RMSE test 0.0366, hidden 0.0380; tests pass
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-07  r1     25s steps=7  runs=3  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-07  r2     24s steps=8  runs=3  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-07  r3     21s steps=7  runs=4  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-08  r1     22s steps=5  runs=6  fixes=1 bad=0  escalated
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-08  r2     22s steps=5  runs=4  fixes=1 bad=0  escalated
+Terminated
+20:40:34 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] benchmark exit 143; stopping server
+Terminated

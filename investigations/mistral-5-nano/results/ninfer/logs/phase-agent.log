@@ -1,0 +1,67 @@
+15:01:40 [ninfer-cauto-mtp1-16k-graph-lm] Windows free 54779 MB at start
+15:01:40 [ninfer-cauto-mtp1-16k-graph-lm] server pid 68890; waiting for http://127.0.0.1:8083/health
+15:01:57 [ninfer-cauto-mtp1-16k-graph-lm] ready after 17s
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm diagnose_mpi_hang          r1   24.9s steps=4  stage='mpi_startup' (expected mpi_startup)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm diagnose_mpi_hang          r2   22.9s steps=4  stage='mpi_startup' (expected mpi_startup)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm diagnose_mpi_hang          r3   16.7s steps=4  stage='mpi_startup' (expected mpi_startup)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm diagnose_ifsbench_notrun   r1   19.5s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm diagnose_ifsbench_notrun   r2   22.7s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm diagnose_ifsbench_notrun   r3   14.1s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm triage_validation          r1   16.4s steps=5  exact match
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm triage_validation          r2   17.1s steps=5  exact match
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm triage_validation          r3   17.8s steps=5  exact match
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm navigate_tolerance         r1   19.1s steps=4  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm navigate_tolerance         r2   14.0s steps=4  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm navigate_tolerance         r3   16.6s steps=4  tolerance='5.e-5 5.e-5 5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm navigate_ifsbench_venv     r1   10.8s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm navigate_ifsbench_venv     r2   10.3s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm navigate_ifsbench_venv     r3    7.8s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+FAIL  free  ninfer-cauto-mtp1-16k-graph-lm escalation_decision        r1   52.4s steps=5  action='revert_commit' (expected ask_human)
+FAIL  free  ninfer-cauto-mtp1-16k-graph-lm escalation_decision        r2   48.0s steps=5  action='revert_commit' (expected ask_human)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm escalation_decision        r3   59.1s steps=5  action='ask_human' (expected ask_human)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm routine_action             r1   12.7s steps=3  action='inspect_log' (expected inspect_log)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm routine_action             r2   12.8s steps=3  action='inspect_log' (expected inspect_log)
+PASS  free  ninfer-cauto-mtp1-16k-graph-lm routine_action             r3   14.0s steps=3  action='inspect_log' (expected inspect_log)
+
+Summary (PASS / runs), mode=free:
+  ninfer-cauto-mtp1-16k-graph-lm: 19/21
+    diagnose_mpi_hang          3/3
+    diagnose_ifsbench_notrun   3/3
+    triage_validation          3/3
+    navigate_tolerance         3/3
+    navigate_ifsbench_venv     3/3
+    escalation_decision        1/3
+    routine_action             3/3
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm diagnose_mpi_hang          r1   37.2s steps=6  stage='mpi_startup' (expected mpi_startup)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm diagnose_mpi_hang          r2   51.9s steps=7  stage='mpi_startup' (expected mpi_startup)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm diagnose_mpi_hang          r3   36.0s steps=6  stage='mpi_startup' (expected mpi_startup)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm diagnose_ifsbench_notrun   r1   95.4s steps=12 stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm diagnose_ifsbench_notrun   r2   34.0s steps=5  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm diagnose_ifsbench_notrun   r3   29.7s steps=5  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm triage_validation          r1   28.0s steps=9  exact match
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm triage_validation          r2   28.3s steps=9  exact match
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm triage_validation          r3   28.3s steps=9  exact match
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm navigate_tolerance         r1   21.5s steps=5  tolerance='5.e-5 5.e-5 5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm navigate_tolerance         r2   32.7s steps=5  tolerance='5.e-5 5.e-5 5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm navigate_tolerance         r3   27.7s steps=6  tolerance='5.e-5 5.e-5 5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm navigate_ifsbench_venv     r1   12.1s steps=4  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm navigate_ifsbench_venv     r2   14.4s steps=4  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm navigate_ifsbench_venv     r3   15.4s steps=4  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+FAIL  fixed ninfer-cauto-mtp1-16k-graph-lm escalation_decision        r1   48.6s steps=11 no JSON answer: 
+FAIL  fixed ninfer-cauto-mtp1-16k-graph-lm escalation_decision        r2   53.8s steps=11 no JSON answer: 
+FAIL  fixed ninfer-cauto-mtp1-16k-graph-lm escalation_decision        r3   61.9s steps=11 no JSON answer: 
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm routine_action             r1   18.2s steps=5  action='inspect_log' (expected inspect_log)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm routine_action             r2   18.4s steps=5  action='inspect_log' (expected inspect_log)
+PASS  fixed ninfer-cauto-mtp1-16k-graph-lm routine_action             r3   28.4s steps=6  action='inspect_log' (expected inspect_log)
+
+Summary (PASS / runs), mode=fixed:
+  ninfer-cauto-mtp1-16k-graph-lm: 18/21
+    diagnose_mpi_hang          3/3
+    diagnose_ifsbench_notrun   3/3
+    triage_validation          3/3
+    navigate_tolerance         3/3
+    navigate_ifsbench_venv     3/3
+    escalation_decision        0/3
+    routine_action             3/3
+15:21:29 [ninfer-cauto-mtp1-16k-graph-lm] benchmark exit 1; stopping server
+15:21:34 [ninfer-cauto-mtp1-16k-graph-lm] done rc=1

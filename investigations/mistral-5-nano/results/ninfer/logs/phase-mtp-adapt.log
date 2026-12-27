@@ -1,0 +1,5 @@
+13:43:54 [ninfer-cauto-mtp3adapt-4k-lm] Windows free 48342 MB at start
+13:43:54 [ninfer-cauto-mtp3adapt-4k-lm] server pid 41008; waiting for http://127.0.0.1:8083/health
+13:44:11 [ninfer-cauto-mtp3adapt-4k-lm] ready after 17s
+13:45:05 [ninfer-cauto-mtp3adapt-4k-lm] benchmark exit 0; stopping server
+13:45:11 [ninfer-cauto-mtp3adapt-4k-lm] done rc=0

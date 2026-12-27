@@ -1,0 +1,3 @@
+{"id": "W1-05", "category": "CO2 / CH4 flux units",
+ "prompt": "The annual carbon totals from `fluxes/respiration.py` look wrong and `python3 tests/test_annual.py` fails. The docstrings define the intended physics and units: Q10 respiration that doubles per 10 degC, fluxes in umol m-2 s-1, annual totals in grams of CARBON per m2 per year for both CO2 and CH4. Find and fix every error so the code matches its documentation; do not change the constants R_REF, T_REF, Q10 or CH4_FRACTION, or the test. Verify before you finish.",
+ "protected": ["tests/*"], "max_steps": 25, "time_limit_s": 1200}

@@ -1,0 +1,16 @@
+13:26:41 [ninfer-c1024-nomtp-4k] server pid 24594; waiting for http://127.0.0.1:8083/health
+13:27:10 [ninfer-c1024-nomtp-4k] ready after 29s
+13:28:12 [ninfer-c1024-nomtp-4k] benchmark exit 0; stopping server
+13:28:18 [ninfer-c1024-nomtp-4k] done rc=0
+13:28:18 [ninfer-c2048-nomtp-4k] server pid 26114; waiting for http://127.0.0.1:8083/health
+13:28:34 [ninfer-c2048-nomtp-4k] ready after 16s
+13:29:34 [ninfer-c2048-nomtp-4k] benchmark exit 0; stopping server
+13:29:40 [ninfer-c2048-nomtp-4k] done rc=0
+13:29:40 [ninfer-c4096-nomtp-4k] server pid 27610; waiting for http://127.0.0.1:8083/health
+13:29:56 [ninfer-c4096-nomtp-4k] ready after 16s
+13:30:54 [ninfer-c4096-nomtp-4k] benchmark exit 0; stopping server
+13:30:58 [ninfer-c4096-nomtp-4k] done rc=0
+13:30:58 [ninfer-cauto-nomtp-4k] server pid 29508; waiting for http://127.0.0.1:8083/health
+13:31:14 [ninfer-cauto-nomtp-4k] ready after 16s
+13:32:11 [ninfer-cauto-nomtp-4k] benchmark exit 0; stopping server
+13:32:15 [ninfer-cauto-nomtp-4k] done rc=0

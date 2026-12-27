@@ -1,0 +1,3 @@
+time,win_free_mb,wsl_avail_mb,swap_used_mb,gpu_mem_mib,disk_read_mb,disk_write_mb
+15:22:16,1545,56028,235,899,0,0
+15:22:16 GUARD STOP pid 74013: Windows free 1545 MB < 3000

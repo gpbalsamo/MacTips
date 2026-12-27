@@ -1,0 +1,13 @@
+0.00.361.271 I srv  llama_server: initializing ...
+0.00.361.291 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.473.880 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.477.865 I srv    load_model: loading model '~/llm/models/ggml-org__NemoChonk-Nano-95B-A7B-Preview-GGUF/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf'
+0.02.543.224 I common_moe_cache_fit: MoE cache arguments, 46512 MiB of weights in the CPU:
+0.02.543.236 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.02.543.236 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (4086 MiB of compute buffers on the devices, the cache keeps 4044 MiB of experts in them during generation)
+0.02.543.237 I common_moe_cache_fit:   --load-mode            : mmap, kept as given
+0.02.543.238 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.543.238 I common_moe_cache_fit:   --threads              : 8, batch 8 (not changed)
+0.02.543.238 I common_moe_cache_fit:   --moe-cache-mib        : 5292 (15158 free - 4379 model - 304 context - 4086 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.02.543.244 I common_moe_cache_fit: same as: --moe-cache-mib 5292 --moe-cache-cpu-share 0.00 -lm mmap -t 8 -tb 8 -ub 8192 -b 8192
+0.03.206.860 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance

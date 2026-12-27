@@ -1,0 +1,7 @@
+ninfer-serve ninfer-serve 2026-12-26.14+9fc22c8 | ~/llm/models/ninfer/NemoChonk-Nano-95B-A7B-Preview-MXFP4-ninferall-v4.ninfer --host 127.0.0.1 --port 8082 --stats-port 8083 --model-id ninfer-cauto-mtp4-4k-lm --max-context 4096 --max-concurrency 1 --expert-residency host --expert-cache-mib auto --host-cache-mib 256 --default-reasoning-effort high --thinking-answer-reserve 0 --spec mtp --draft-tokens 4 --expert-locked-mib 0 
+ninfer-serve: CUDA 13 backend
+2026-12-26 13:43:33.234  INFO  build 2026-12-26.14+9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+2026-12-26 13:43:33.237  INFO  starting engine
+2026-12-26 13:43:33.361  INFO  engine | WDDM memory when the start failed: CUDA device 0: shared 76 of 48114 MiB; 0 MiB pinned for all of them
+2026-12-26 13:43:33.362  ERROR startup failed | starting engine | 124 ms
+2026-12-26 13:43:33.362  ERROR Mistral 5 runs with context lookup or up to three MTP drafts

@@ -1,0 +1,24 @@
+0.00.202.323 I srv  llama_server: initializing ...
+0.00.202.344 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.308.821 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.311.738 I srv    load_model: loading model '~/llm/models/ggml-org__NemoChonk-Nano-95B-A7B-Preview-GGUF/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf'
+0.02.272.888 I common_moe_cache_fit: MoE cache arguments, 46512 MiB of weights in the CPU:
+0.02.272.905 I common_moe_cache_fit:   experts in the CPU     : kept as given
+0.02.272.905 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (4086 MiB of compute buffers on the devices, the cache keeps 4044 MiB of experts in them during generation)
+0.02.272.906 I common_moe_cache_fit:   --load-mode            : mmap, kept as given
+0.02.272.907 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.272.907 I common_moe_cache_fit:   --threads              : 8, batch 8 (not changed)
+0.02.272.907 I common_moe_cache_fit:   --moe-cache-mib        : 5292 (15158 free - 4379 model - 304 context - 4086 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.02.272.912 I common_moe_cache_fit: same as: --moe-cache-mib 5292 --moe-cache-cpu-share 0.00 -lm mmap -t 8 -tb 8 -ub 8192 -b 8192
+0.03.010.462 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.21.222.908 I cmn          init: llama threadpool init, n_threads = 8
+0.24.641.979 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 16384, kv_unified = 'true'
+0.24.642.121 I srv    load_model: prompt sharing between slots is disabled: not compatible with --cache-reuse
+0.24.649.081 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.24.649.217 I srv  server_run_i: model loaded
+0.24.649.757 I srv  server_on_li: listening on http://localhost:8081
+0.26.153.719 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.26.153.831 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.33.508.179 W srv          stop: cancel task, id_task = 0
+0.33.512.730 W srv          stop: cancel task, id_task = 3
+Received second interrupt, terminating immediately.

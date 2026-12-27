@@ -1,0 +1,13 @@
+20:19:49 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] Windows free 37594 MB at start
+20:19:49 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] server pid 129898; waiting for http://127.0.0.1:8083/health
+20:20:00 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] ready after 11s
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-01  r1     26s steps=7  runs=4  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-01  r2     35s steps=8  runs=4  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-01  r3     20s steps=8  runs=4  fixes=1 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-02  r1     32s steps=8  runs=2  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-02  r2     26s steps=7  runs=3  fixes=0 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-02  r3     26s steps=6  runs=1  fixes=0 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  qwen4-q4km-ngq8-graph-mtp3-32k-t06 W1-03  r1     78s steps=8  runs=4  fixes=1 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+Terminated
+20:24:07 [qwen4-q4km-ngq8-graph-mtp3-32k-t06] benchmark exit 143; stopping server
+Terminated

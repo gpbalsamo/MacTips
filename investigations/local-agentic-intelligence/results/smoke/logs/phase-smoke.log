@@ -1,0 +1,103 @@
+17:39:11 [qwen4-q4km-ngq8-graph-16k] Windows free 47959 MB at start
+17:39:11 [qwen4-q4km-ngq8-graph-16k] server pid 93062; waiting for http://127.0.0.1:8083/health
+17:39:20 [qwen4-q4km-ngq8-graph-16k] ready after 9s
+17:39:57 [qwen4-q4km-ngq8-graph-16k] benchmark exit 0; stopping server
+17:40:01 [qwen4-q4km-ngq8-graph-16k] done rc=0
+17:54:09 [qwen4-q4km-ngq8-graph-16k] Windows free 46370 MB at start
+17:54:09 [qwen4-q4km-ngq8-graph-16k] server pid 95179; waiting for http://127.0.0.1:8083/health
+17:54:21 [qwen4-q4km-ngq8-graph-16k] ready after 12s
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r1    51.2s tok=2069 41.3 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r2    39.7s tok=2069 52.23 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_thomas         r3    39.4s tok=2069 52.54 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-16k fortran_conservation   r1    22.3s tok=1099 52.43 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k fortran_conservation   r2    20.8s tok=1099 52.92 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k fortran_conservation   r3    20.8s tok=1099 52.91 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k fortran_index_bug      r1     7.0s tok=304 50.73 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-16k fortran_index_bug      r2     5.9s tok=304 52.11 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-16k fortran_index_bug      r3     6.0s tok=304 50.83 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-16k python_bucket_leak     r1    20.3s tok=928 49.06 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k python_bucket_leak     r2    19.5s tok=928 48.01 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-16k python_bucket_leak     r3    20.5s tok=928 45.37 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+Traceback (most recent call last):
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 512, in <module>
+    main()
+  File "~/MacTips/investigations/mistral-5-nano/scripts/sci_tasks.py", line 496, in main
+    out.write(json.dumps(rec) + "\n")
+              ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable
+17:59:41 [qwen4-q4km-ngq8-graph-16k] benchmark exit 1; stopping server
+17:59:43 [qwen4-q4km-ngq8-graph-16k] done rc=1
+18:00:27 [qwen4-q4km-ngq8-graph-mtp3-16k] Windows free 46455 MB at start
+18:00:27 [qwen4-q4km-ngq8-graph-mtp3-16k] server pid 97223; waiting for http://127.0.0.1:8083/health
+18:00:37 [qwen4-q4km-ngq8-graph-mtp3-16k] ready after 10s
+18:01:05 [qwen4-q4km-ngq8-graph-mtp3-16k] benchmark exit 0; stopping server
+18:01:11 [qwen4-q4km-ngq8-graph-mtp3-16k] done rc=0
+18:01:49 [qwen4-q4km-ngq8-graph-mtp3-16k] Windows free 46228 MB at start
+18:01:49 [qwen4-q4km-ngq8-graph-mtp3-16k] server pid 98183; waiting for http://127.0.0.1:8083/health
+18:01:59 [qwen4-q4km-ngq8-graph-mtp3-16k] ready after 10s
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_thomas         r1    22.1s tok=2069 99.08 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_thomas         r2    21.8s tok=2069 95.24 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_thomas         r3    17.2s tok=2069 120.19 tok/s finish=stop  relative residual 2.12e-15
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_conservation   r1    11.8s tok=1099 107.91 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_conservation   r2     8.6s tok=1099 128.66 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_conservation   r3     9.8s tok=1099 113.06 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_index_bug      r1     3.5s tok=304 133.87 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_index_bug      r2     2.4s tok=304 132.63 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k fortran_index_bug      r3     2.3s tok=304 135.86 tok/s finish=stop  answer '10' (expected 10)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k python_bucket_leak     r1     8.8s tok=928 127.01 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k python_bucket_leak     r2     7.2s tok=928 130.12 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k python_bucket_leak     r3     7.0s tok=928 132.76 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+FAIL  qwen4-q4km-ngq8-graph-mtp3-16k python_upwind          r1    18.6s tok=2246 127.88 tok/s finish=stop  mass drift 2.15e+03, max |q - ref| 6.66e+19, input unchanged True
+FAIL  qwen4-q4km-ngq8-graph-mtp3-16k python_upwind          r2    17.8s tok=2246 126.59 tok/s finish=stop  mass drift 2.15e+03, max |q - ref| 6.66e+19, input unchanged True
+FAIL  qwen4-q4km-ngq8-graph-mtp3-16k python_upwind          r3    19.3s tok=2246 116.59 tok/s finish=stop  mass drift 2.15e+03, max |q - ref| 6.66e+19, input unchanged True
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_latent_heat     r1     4.1s tok=436 137.45 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_latent_heat     r2     3.6s tok=436 124.05 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_latent_heat     r3     3.1s tok=436 140.21 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_cfl             r1     3.4s tok=318 128.6 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_cfl             r2     2.8s tok=318 114.47 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  qwen4-q4km-ngq8-graph-mtp3-16k reason_cfl             r3     3.0s tok=318 108.78 tok/s finish=stop  answer '83.3' (expected 83.3)
+18:05:19 [qwen4-q4km-ngq8-graph-mtp3-16k] benchmark exit 0; stopping server
+18:05:21 [qwen4-q4km-ngq8-graph-mtp3-16k] done rc=0
+18:06:00 [inkling2-q8kxl-graph-16k] Windows free 45827 MB at start
+18:06:00 [inkling2-q8kxl-graph-16k] server pid 99793; waiting for http://127.0.0.1:8083/health
+18:06:08 [inkling2-q8kxl-graph-16k] ready after 8s
+18:07:00 [inkling2-q8kxl-graph-16k] benchmark exit 0; stopping server
+18:07:05 [inkling2-q8kxl-graph-16k] done rc=0
+18:07:48 [inkling2-q8kxl-graph-16k] Windows free 46843 MB at start
+18:07:48 [inkling2-q8kxl-graph-16k] server pid 100740; waiting for http://127.0.0.1:8083/health
+18:07:56 [inkling2-q8kxl-graph-16k] ready after 8s
+FAIL  inkling2-q8kxl-graph-16k fortran_thomas         r1   167.0s tok=6144 37.06 tok/s finish=length  no fortran block
+FAIL  inkling2-q8kxl-graph-16k fortran_thomas         r2   166.1s tok=6144 37.02 tok/s finish=length  no fortran block
+FAIL  inkling2-q8kxl-graph-16k fortran_thomas         r3   165.7s tok=6144 37.11 tok/s finish=length  no fortran block
+PASS  inkling2-q8kxl-graph-16k fortran_conservation   r1    64.8s tok=2314 36.38 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k fortran_conservation   r2    63.8s tok=2314 36.36 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k fortran_conservation   r3    63.7s tok=2314 36.44 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k fortran_index_bug      r1    10.9s tok=342 35.0 tok/s finish=stop  answer '10' (expected 10)
+PASS  inkling2-q8kxl-graph-16k fortran_index_bug      r2     9.7s tok=342 36.11 tok/s finish=stop  answer '10' (expected 10)
+PASS  inkling2-q8kxl-graph-16k fortran_index_bug      r3     9.7s tok=342 36.01 tok/s finish=stop  answer '10' (expected 10)
+PASS  inkling2-q8kxl-graph-16k python_bucket_leak     r1    81.5s tok=2896 36.11 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k python_bucket_leak     r2    80.0s tok=2896 36.31 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k python_bucket_leak     r3    80.1s tok=2896 36.24 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k python_upwind          r1    48.9s tok=1841 38.62 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  inkling2-q8kxl-graph-16k python_upwind          r2    47.5s tok=1841 38.91 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  inkling2-q8kxl-graph-16k python_upwind          r3    47.5s tok=1841 38.9 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  inkling2-q8kxl-graph-16k reason_latent_heat     r1    14.6s tok=540 40.11 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  inkling2-q8kxl-graph-16k reason_latent_heat     r2    13.2s tok=540 41.51 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  inkling2-q8kxl-graph-16k reason_latent_heat     r3    13.2s tok=540 41.42 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  inkling2-q8kxl-graph-16k reason_cfl             r1     7.4s tok=235 36.84 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  inkling2-q8kxl-graph-16k reason_cfl             r2     6.2s tok=235 38.53 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  inkling2-q8kxl-graph-16k reason_cfl             r3     6.2s tok=235 38.58 tok/s finish=stop  answer '83.3' (expected 83.3)
+18:27:25 [inkling2-q8kxl-graph-16k] benchmark exit 0; stopping server
+18:27:27 [inkling2-q8kxl-graph-16k] done rc=0
+SMOKE DONE

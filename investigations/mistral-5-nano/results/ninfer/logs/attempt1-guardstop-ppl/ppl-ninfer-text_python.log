@@ -1,0 +1,3 @@
+ninfer-perplexity: CUDA 13 backend
+build 9fc22c8 (nvcc 13.4.92, 75 80 86 89 120a)
+starting engine

@@ -1,0 +1,4 @@
+time,win_free_mb,wsl_avail_mb,swap_used_mb,gpu_mem_mib,disk_read_mb,disk_write_mb
+13:32:34,11952,57952,0,983,0,0
+13:32:40,2517,32754,0,6681,26742,0
+13:32:40 GUARD STOP pid 31003: Windows free 2517 MB < 3000

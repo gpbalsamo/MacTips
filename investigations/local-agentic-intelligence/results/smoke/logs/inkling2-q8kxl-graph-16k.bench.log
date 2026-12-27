@@ -1,0 +1,21 @@
+FAIL  inkling2-q8kxl-graph-16k fortran_thomas         r1   167.0s tok=6144 37.06 tok/s finish=length  no fortran block
+FAIL  inkling2-q8kxl-graph-16k fortran_thomas         r2   166.1s tok=6144 37.02 tok/s finish=length  no fortran block
+FAIL  inkling2-q8kxl-graph-16k fortran_thomas         r3   165.7s tok=6144 37.11 tok/s finish=length  no fortran block
+PASS  inkling2-q8kxl-graph-16k fortran_conservation   r1    64.8s tok=2314 36.38 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k fortran_conservation   r2    63.8s tok=2314 36.36 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k fortran_conservation   r3    63.7s tok=2314 36.44 tok/s finish=stop  water drift 3.57e-16, max |theta - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k fortran_index_bug      r1    10.9s tok=342 35.0 tok/s finish=stop  answer '10' (expected 10)
+PASS  inkling2-q8kxl-graph-16k fortran_index_bug      r2     9.7s tok=342 36.11 tok/s finish=stop  answer '10' (expected 10)
+PASS  inkling2-q8kxl-graph-16k fortran_index_bug      r3     9.7s tok=342 36.01 tok/s finish=stop  answer '10' (expected 10)
+PASS  inkling2-q8kxl-graph-16k python_bucket_leak     r1    81.5s tok=2896 36.11 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k python_bucket_leak     r2    80.0s tok=2896 36.31 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k python_bucket_leak     r3    80.1s tok=2896 36.24 tok/s finish=stop  budget residual 2.98e-14 mm, max |out - ref| 0.00e+00
+PASS  inkling2-q8kxl-graph-16k python_upwind          r1    48.9s tok=1841 38.62 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  inkling2-q8kxl-graph-16k python_upwind          r2    47.5s tok=1841 38.91 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  inkling2-q8kxl-graph-16k python_upwind          r3    47.5s tok=1841 38.9 tok/s finish=stop  mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True
+PASS  inkling2-q8kxl-graph-16k reason_latent_heat     r1    14.6s tok=540 40.11 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  inkling2-q8kxl-graph-16k reason_latent_heat     r2    13.2s tok=540 41.51 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  inkling2-q8kxl-graph-16k reason_latent_heat     r3    13.2s tok=540 41.42 tok/s finish=stop  answer '85.1' (expected 85.1)
+PASS  inkling2-q8kxl-graph-16k reason_cfl             r1     7.4s tok=235 36.84 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  inkling2-q8kxl-graph-16k reason_cfl             r2     6.2s tok=235 38.53 tok/s finish=stop  answer '83.3' (expected 83.3)
+PASS  inkling2-q8kxl-graph-16k reason_cfl             r3     6.2s tok=235 38.58 tok/s finish=stop  answer '83.3' (expected 83.3)

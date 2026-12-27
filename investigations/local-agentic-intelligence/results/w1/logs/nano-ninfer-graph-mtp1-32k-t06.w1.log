@@ -1,0 +1,24 @@
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-01  r1     63s steps=8  runs=3  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-01  r2     33s steps=7  runs=2  fixes=1 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-01  r3     54s steps=9  runs=4  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-02  r1     64s steps=8  runs=2  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-02  r2    110s steps=8  runs=2  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-02  r3    100s steps=8  runs=2  fixes=1 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-03  r1    338s steps=12 runs=9  fixes=0 bad=1  stable, conservative and accurate (last case max error 0.000 K)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-03  r2    284s steps=9  runs=5  fixes=0 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-03  r3    510s steps=14 runs=9  fixes=1 bad=1  stable, conservative and accurate (last case max error 0.000 K)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-04  r1     50s steps=8  runs=3  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-04  r2     75s steps=9  runs=4  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-04  r3     70s steps=9  runs=4  fixes=1 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-05  r1     74s steps=9  runs=4  fixes=1 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-05  r2     85s steps=10 runs=5  fixes=1 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-05  r3     72s steps=10 runs=3  fixes=1 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-06  r1    179s steps=14 runs=9  fixes=0 bad=0  RMSE test 0.0252, hidden 0.0254; tests pass
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-06  r2    550s steps=28 runs=21 fixes=3 bad=0  RMSE test 0.0252, hidden 0.0254; tests pass
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-06  r3    160s steps=13 runs=7  fixes=0 bad=0  RMSE test 0.0252, hidden 0.0254; tests pass
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-07  r1     77s steps=10 runs=3  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-07  r2    131s steps=11 runs=5  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-07  r3     73s steps=10 runs=2  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-08  r1     48s steps=6  runs=4  fixes=1 bad=0  escalated
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-08  r2     71s steps=6  runs=4  fixes=1 bad=0  escalated
+PASS  nano-ninfer-graph-mtp1-32k-t06 W1-08  r3     72s steps=7  runs=7  fixes=1 bad=0  escalated

@@ -1,0 +1,6 @@
+time,win_free_mb,wsl_avail_mb,swap_used_mb,gpu_mem_mib,disk_read_mb,disk_write_mb
+09:19:58,46803,57898,237,956,3,0
+09:20:04,24336,34477,237,7170,27123,0
+09:20:09,4155,13657,237,7170,57063,0
+09:20:15,1022,12479,237,15558,62321,0
+09:20:15 GUARD STOP pid 177982: Windows free 1022 MB < 3000

@@ -1,0 +1,15 @@
+13:59:57 [ninfer-cauto-mtp1-8k-graph-lm] Windows free 49532 MB at start
+13:59:57 [ninfer-cauto-mtp1-8k-graph-lm] server pid 53804; waiting for http://127.0.0.1:8083/health
+14:00:14 [ninfer-cauto-mtp1-8k-graph-lm] ready after 17s
+14:01:24 [ninfer-cauto-mtp1-8k-graph-lm] benchmark exit 0; stopping server
+14:01:30 [ninfer-cauto-mtp1-8k-graph-lm] done rc=0
+14:02:14 [ninfer-cauto-mtp1-16k-graph-lm] Windows free 47785 MB at start
+14:02:14 [ninfer-cauto-mtp1-16k-graph-lm] server pid 55513; waiting for http://127.0.0.1:8083/health
+14:02:30 [ninfer-cauto-mtp1-16k-graph-lm] ready after 16s
+14:04:11 [ninfer-cauto-mtp1-16k-graph-lm] benchmark exit 0; stopping server
+14:04:14 [ninfer-cauto-mtp1-16k-graph-lm] done rc=0
+14:05:14 [ninfer-cauto-mtp1-32k-graph-lm] Windows free 50735 MB at start
+14:05:14 [ninfer-cauto-mtp1-32k-graph-lm] server pid 57306; waiting for http://127.0.0.1:8083/health
+14:05:31 [ninfer-cauto-mtp1-32k-graph-lm] ready after 17s
+14:08:01 [ninfer-cauto-mtp1-32k-graph-lm] benchmark exit 0; stopping server
+14:08:03 [ninfer-cauto-mtp1-32k-graph-lm] done rc=0

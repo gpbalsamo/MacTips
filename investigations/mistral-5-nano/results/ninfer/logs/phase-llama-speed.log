@@ -1,0 +1,9 @@
+14:08:56 [llamacpp-b13559-q8-32k] Windows free 46066 MB at start
+14:08:56 [llamacpp-b13559-q8-32k] server pid 59247; waiting for http://127.0.0.1:8081/health
+14:09:36 [llamacpp-b13559-q8-32k] SERVER EXITED during load (exit 143)
+14:09:30 GUARD STOP pid 59247: Windows free 2610 MB < 3000
+0.02.707.253 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.707.254 I common_moe_cache_fit:   --threads              : 8, batch 8 (not changed)
+0.02.707.254 I common_moe_cache_fit:   --moe-cache-mib        : 4951 (15158 free - 4379 model - 389 context - 4342 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.02.707.259 I common_moe_cache_fit: same as: --moe-cache-mib 4951 --moe-cache-cpu-share 0.00 -lm dio -t 8 -tb 8 -ub 8192 -b 8192
+0.02.707.260 I common_moe_cache_fit: the cache holds 20% of the weights in the CPU: --moe-cache-cpu-share may be faster on this machine, scripts/moe-cache-tune.py measures it (see docs/moe-cache.md)

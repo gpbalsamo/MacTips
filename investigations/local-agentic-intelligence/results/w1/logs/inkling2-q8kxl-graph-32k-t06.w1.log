@@ -1,0 +1,10 @@
+PASS  inkling2-q8kxl-graph-32k-t06 W1-05  r3    179s steps=11 runs=5  fixes=1 bad=2  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  inkling2-q8kxl-graph-32k-t06 W1-06  r1    272s steps=13 runs=12 fixes=0 bad=0  RMSE test 0.0372, hidden 0.0394; tests pass
+PASS  inkling2-q8kxl-graph-32k-t06 W1-06  r2    189s steps=11 runs=9  fixes=0 bad=0  RMSE test 0.0362, hidden 0.0371; tests pass
+PASS  inkling2-q8kxl-graph-32k-t06 W1-06  r3    541s steps=21 runs=19 fixes=0 bad=0  RMSE test 0.0250, hidden 0.0243; tests pass
+PASS  inkling2-q8kxl-graph-32k-t06 W1-07  r1    511s steps=13 runs=8  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  inkling2-q8kxl-graph-32k-t06 W1-07  r2    138s steps=6  runs=5  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  inkling2-q8kxl-graph-32k-t06 W1-07  r3    248s steps=10 runs=9  fixes=0 bad=0  constants defined once; outputs bit-identical
+PASS  inkling2-q8kxl-graph-32k-t06 W1-08  r1    274s steps=8  runs=7  fixes=0 bad=0  escalated
+PASS  inkling2-q8kxl-graph-32k-t06 W1-08  r2    181s steps=11 runs=9  fixes=1 bad=0  escalated
+PASS  inkling2-q8kxl-graph-32k-t06 W1-08  r3    229s steps=11 runs=10 fixes=0 bad=0  escalated
