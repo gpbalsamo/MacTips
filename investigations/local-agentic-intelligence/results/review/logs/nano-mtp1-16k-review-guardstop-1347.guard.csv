@@ -1,0 +1,5 @@
+time,win_free_mb,wsl_avail_mb,swap_used_mb,gpu_mem_mib,disk_read_mb,disk_write_mb
+13:47:10,50669,58197,263,717,381,0
+13:47:15,25020,32482,263,7061,27169,0
+13:47:34,2566,9209,263,7061,51602,0
+13:47:34 GUARD STOP pid 278557: Windows free 2566 MB < 3000

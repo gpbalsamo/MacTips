@@ -2,7 +2,7 @@
 # Run one benchmark configuration end to end, for either engine:
 #   start server -> memory guard -> wait for readiness -> benchmark -> stop -> wait for RAM.
 #
-# Usage: bench_config.sh <engine: ninfer|llamacpp> <label> <bench: speed|sci|agent|w1|none> [bench args...]
+# Usage: bench_config.sh <engine: ninfer|llamacpp> <label> <bench: speed|sci|agent|w1|review|none> [bench args...]
 #   Server settings come from the environment (see run_ninfer_server.sh / run_nano_server.sh):
 #   ninfer:   CTX CACHE SPEC DRAFT HOSTCACHE
 #   llamacpp: CTX GGML_CUDA_MMQ_PREC
@@ -76,6 +76,8 @@ case $bench in
          done ;;
   w1)    python3 "$HERE/../../local-agentic-intelligence/scripts/sciagent_bench.py" --url "$url" --model "$label" \
             --label "$label" --repeats "$REPEATS" --out "$RESDIR/w1.jsonl" "$@" 2>&1 | tee "$LOGDIR/$label.w1.log" || rc=$? ;;
+  review) python3 "$HERE/../../local-agentic-intelligence/scripts/review_test.py" --url "$url" --model "$label" \
+            --label "$label" --repeats "$REPEATS" --out "$RESDIR/review.jsonl" "$@" 2>&1 | tee "$LOGDIR/$label.review.log" || rc=$? ;;
   none)  echo "[$label] no benchmark; holding 20 s"; sleep 20 ;;
 esac
 echo "$(date +%T) [$label] benchmark exit $rc; stopping server"
