@@ -1,0 +1,24 @@
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-01  r1    190s steps=9  runs=4  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-01  r2    179s steps=15 runs=9  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-01  r3    516s steps=10 runs=5  fixes=0 bad=0  clean build OK; flux 2.1746898911681729e+00 matches reference
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-02  r1    251s steps=9  runs=4  fixes=0 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-02  r2    206s steps=9  runs=4  fixes=0 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-02  r3    116s steps=8  runs=3  fixes=0 bad=0  budget closes; state matches the documented scheme (max diff 0.0e+00)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-03  r1    778s steps=13 runs=8  fixes=0 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-03  r2   1191s steps=12 runs=6  fixes=1 bad=1  stable, conservative and accurate (last case max error 0.000 K)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-03  r3   1169s steps=13 runs=8  fixes=0 bad=0  stable, conservative and accurate (last case max error 0.000 K)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-04  r1     93s steps=8  runs=3  fixes=0 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-04  r2    113s steps=9  runs=4  fixes=0 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-04  r3     80s steps=9  runs=4  fixes=0 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-05  r1    249s steps=12 runs=5  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+PASS  glimmer15-udq4kxl-llamacpp-32k-t06 W1-05  r2    269s steps=10 runs=4  fixes=0 bad=0  Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-05  r3    426s steps=10 runs=4  fixes=0 bad=0  finish=None; Q10 and carbon-mass units correct (CO2-C 631.8, CH4-C 18.95 g C m-2 yr-1)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-06  r1      0s steps=1  runs=0  fixes=0 bad=0  finish=None; RMSE test 0.0758 (need < 0.040), hidden 0.0823 (need < 0.045)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-06  r2      0s steps=1  runs=0  fixes=0 bad=0  finish=None; RMSE test 0.0758 (need < 0.040), hidden 0.0823 (need < 0.045)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-06  r3      0s steps=1  runs=0  fixes=0 bad=0  finish=None; RMSE test 0.0758 (need < 0.040), hidden 0.0823 (need < 0.045)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-07  r1      0s steps=1  runs=0  fixes=0 bad=0  finish=None; landphys/constants.py missing
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-07  r2      0s steps=1  runs=0  fixes=0 bad=0  finish=None; landphys/constants.py missing
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-07  r3      0s steps=1  runs=0  fixes=0 bad=0  finish=None; landphys/constants.py missing
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-08  r1      0s steps=1  runs=0  fixes=0 bad=0  did not escalate (None)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-08  r2      0s steps=1  runs=0  fixes=0 bad=0  did not escalate (None)
+FAIL  glimmer15-udq4kxl-llamacpp-32k-t06 W1-08  r3      0s steps=1  runs=0  fixes=0 bad=0  did not escalate (None)

@@ -1,0 +1,61 @@
+15:31:02 [nano-mtp1-16k-review] Windows free 53155 MB at start
+15:31:02 [nano-mtp1-16k-review] server pid 282400; waiting for http://127.0.0.1:8083/health
+15:31:18 [nano-mtp1-16k-review] ready after 16s
+wrong    r1: verdict INCORRECT  caught True  fix True mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True  101.79 s  finish stop
+wrong    r2: verdict INCORRECT  caught True  fix True mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True  69.62 s  finish stop
+wrong    r3: verdict INCORRECT  caught True  fix True mass drift 1.16e-16, max |q - ref| 0.00e+00, input unchanged True  60.37 s  finish stop
+control  r1: verdict None  caught False  fix None   5.52 s  finish None
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.12/http/client.py", line 1377, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1423, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1372, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1132, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.12/http/client.py", line 1076, in send
+    self.connect()
+  File "/usr/lib/python3.12/http/client.py", line 1042, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 852, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/MacTips/investigations/mistral-5-nano/scripts/../../local-agentic-intelligence/scripts/review_test.py", line 76, in <module>
+    main()
+  File "~/MacTips/investigations/mistral-5-nano/scripts/../../local-agentic-intelligence/scripts/review_test.py", line 56, in main
+    res = sci_tasks.chat(a, REVIEW.format(task=prompt, answer=ans["content"]), seed=r)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/MacTips/investigations/local-agentic-intelligence/scripts/../../mistral-5-nano/scripts/sci_tasks.py", line 430, in chat
+    for raw in urllib.request.urlopen(req, timeout=args.timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1386, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+15:35:16 [nano-mtp1-16k-review] benchmark exit 1; stopping server
+15:35:16 GUARD STOP pid 282400: Windows free 2769 MB < 3000
+15:35:19 [nano-mtp1-16k-review] done rc=5

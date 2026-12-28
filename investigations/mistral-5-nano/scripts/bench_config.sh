@@ -2,7 +2,7 @@
 # Run one benchmark configuration end to end, for either engine:
 #   start server -> memory guard -> wait for readiness -> benchmark -> stop -> wait for RAM.
 #
-# Usage: bench_config.sh <engine: ninfer|llamacpp> <label> <bench: speed|sci|agent|w1|none> [bench args...]
+# Usage: bench_config.sh <engine: ninfer|llamacpp> <label> <bench: speed|sci|agent|w1|review|none> [bench args...]
 #   Server settings come from the environment (see run_ninfer_server.sh / run_nano_server.sh):
 #   ninfer:   CTX CACHE SPEC DRAFT HOSTCACHE
 #   llamacpp: CTX GGML_CUDA_MMQ_PREC
@@ -35,10 +35,11 @@ case $engine in
             # kernel must evict llama.cpp's mmapped expert pages inside it (WSL otherwise
             # keeps them and Windows runs out first; guard stop 14:37). Same PID, no sudo.
             cap=(); [[ -n "${MEMCAP:-}" ]] && cap=(systemd-run --user --scope --quiet -p MemoryMax="$MEMCAP" -p MemorySwapMax=0)
-            PORT=$port "${cap[@]}" "$HERE/run_nano_server.sh" "$CTX" "${lx[@]}" > "$LOGDIR/$label.server.log" 2>&1 & ;;
+            PORT=$port "${cap[@]}" "$HERE/${LLAMA_LAUNCHER:-run_nano_server.sh}" "$CTX" "${lx[@]}" > "$LOGDIR/$label.server.log" 2>&1 & ;;
   *) echo "unknown engine $engine"; exit 1 ;;
 esac
 spid=$!
+: > "$LOGDIR/$label.guard.log"   # fresh per run: a stale GUARD STOP from an earlier run under this label gave a false rc=5 (2026-12-27)
 "$HERE/memguard.sh" "$spid" "$LOGDIR/$label.guard.csv" 2>>"$LOGDIR/$label.guard.log" &
 gpid=$!
 t0=$(date +%s)
@@ -75,6 +76,8 @@ case $bench in
          done ;;
   w1)    python3 "$HERE/../../local-agentic-intelligence/scripts/sciagent_bench.py" --url "$url" --model "$label" \
             --label "$label" --repeats "$REPEATS" --out "$RESDIR/w1.jsonl" "$@" 2>&1 | tee "$LOGDIR/$label.w1.log" || rc=$? ;;
+  review) python3 "$HERE/../../local-agentic-intelligence/scripts/review_test.py" --url "$url" --model "$label" \
+            --label "$label" --repeats "$REPEATS" --out "$RESDIR/review.jsonl" "$@" 2>&1 | tee "$LOGDIR/$label.review.log" || rc=$? ;;
   none)  echo "[$label] no benchmark; holding 20 s"; sleep 20 ;;
 esac
 echo "$(date +%T) [$label] benchmark exit $rc; stopping server"

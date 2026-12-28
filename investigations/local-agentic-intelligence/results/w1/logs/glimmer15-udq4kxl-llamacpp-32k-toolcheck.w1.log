@@ -1,0 +1,1 @@
+PASS  glimmer15-udq4kxl-llamacpp-32k-toolcheck W1-04  r1    165s steps=7  runs=2  fixes=0 bad=0  Kalman update correct on 3 independent cases; RMSE free run 24.71 mm, assimilation 2.51 mm

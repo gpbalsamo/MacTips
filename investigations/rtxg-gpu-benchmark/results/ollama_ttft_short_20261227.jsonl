@@ -1,0 +1,9 @@
+{"model": "gpt-oss:20b", "repeat": 0, "prompt_tokens": 88, "ttft_s": 0.107, "prompt_eval_s": 0.061, "date": "2026-12-27 23:03:50"}
+{"model": "gpt-oss:20b", "repeat": 1, "prompt_tokens": 88, "ttft_s": 0.105, "prompt_eval_s": 0.061, "date": "2026-12-27 23:03:51"}
+{"model": "gpt-oss:20b", "repeat": 2, "prompt_tokens": 88, "ttft_s": 0.104, "prompt_eval_s": 0.058, "date": "2026-12-27 23:03:51"}
+{"model": "qwen3-coder:30b", "repeat": 0, "prompt_tokens": 35, "ttft_s": 0.617, "prompt_eval_s": 0.606, "date": "2026-12-27 23:04:09"}
+{"model": "qwen3-coder:30b", "repeat": 1, "prompt_tokens": 35, "ttft_s": 0.18, "prompt_eval_s": 0.169, "date": "2026-12-27 23:04:10"}
+{"model": "qwen3-coder:30b", "repeat": 2, "prompt_tokens": 35, "ttft_s": 0.124, "prompt_eval_s": 0.112, "date": "2026-12-27 23:04:11"}
+{"model": "qwen3.8:27b", "repeat": 0, "prompt_tokens": 39, "ttft_s": 1.031, "prompt_eval_s": 0.871, "date": "2026-12-27 23:04:29"}
+{"model": "qwen3.8:27b", "repeat": 1, "prompt_tokens": 39, "ttft_s": 0.807, "prompt_eval_s": 0.702, "date": "2026-12-27 23:04:31"}
+{"model": "qwen3.8:27b", "repeat": 2, "prompt_tokens": 39, "ttft_s": 1.037, "prompt_eval_s": 0.94, "date": "2026-12-27 23:04:33"}
