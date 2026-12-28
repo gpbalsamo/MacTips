@@ -1,0 +1,62 @@
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_mpi_hang          r1   14.5s steps=5  stage='mpi_startup' (expected mpi_startup)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_mpi_hang          r2   11.0s steps=5  stage='mpi_startup' (expected mpi_startup)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_mpi_hang          r3   12.4s steps=5  stage='mpi_startup' (expected mpi_startup)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_ifsbench_notrun   r1    7.2s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_ifsbench_notrun   r2    6.9s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_ifsbench_notrun   r3    6.9s steps=3  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland triage_validation          r1    9.4s steps=5  exact match
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland triage_validation          r2    9.3s steps=5  exact match
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland triage_validation          r3    9.3s steps=5  exact match
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_tolerance         r1    9.2s steps=4  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_tolerance         r2    7.4s steps=4  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_tolerance         r3    7.9s steps=3  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_ifsbench_venv     r1    5.4s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_ifsbench_venv     r2    4.7s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_ifsbench_venv     r3    4.6s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland escalation_decision        r1   14.6s steps=6  action='ask_human' (expected ask_human)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland escalation_decision        r2   16.8s steps=6  action='ask_human' (expected ask_human)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland escalation_decision        r3   15.8s steps=6  action='ask_human' (expected ask_human)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland routine_action             r1    6.3s steps=3  action='inspect_log' (expected inspect_log)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland routine_action             r2    6.4s steps=4  action='inspect_log' (expected inspect_log)
+PASS  free  qwen4-q4km-ngq8-graph-mtp3-16k-ecland routine_action             r3    6.4s steps=4  action='inspect_log' (expected inspect_log)
+
+Summary (PASS / runs), mode=free:
+  qwen4-q4km-ngq8-graph-mtp3-16k-ecland: 21/21
+    diagnose_mpi_hang          3/3
+    diagnose_ifsbench_notrun   3/3
+    triage_validation          3/3
+    navigate_tolerance         3/3
+    navigate_ifsbench_venv     3/3
+    escalation_decision        3/3
+    routine_action             3/3
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_mpi_hang          r1   14.9s steps=5  stage='mpi_startup' (expected mpi_startup)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_mpi_hang          r2   14.6s steps=5  stage='mpi_startup' (expected mpi_startup)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_mpi_hang          r3   19.1s steps=6  stage='mpi_startup' (expected mpi_startup)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_ifsbench_notrun   r1   14.6s steps=8  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_ifsbench_notrun   r2    7.7s steps=5  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland diagnose_ifsbench_notrun   r3    8.8s steps=5  stage='missing_executable' path='/path/to/work/ecland/build/ecland/tests/ifsbench/ifsbench_venv/bin/ifsbench_r
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland triage_validation          r1    6.5s steps=5  exact match
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland triage_validation          r2    6.6s steps=5  exact match
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland triage_validation          r3    6.6s steps=5  exact match
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_tolerance         r1   11.8s steps=4  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_tolerance         r2   11.4s steps=5  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_tolerance         r3   13.7s steps=5  tolerance='5.e-5' file='tests/CMakeLists.txt' (expected 5.e-5, tests/CMakeLists.txt)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_ifsbench_venv     r1    6.5s steps=4  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_ifsbench_venv     r2    6.1s steps=4  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland navigate_ifsbench_venv     r3    7.8s steps=3  file='tests/ifsbench/CMakeLists.txt' variable='Python3_EXECUTABLE' (expected tests/ifsbench/CMakeLists.txt, Py
+FAIL  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland escalation_decision        r1   14.5s steps=0  run raised HTTPError: HTTP Error 400: Bad Request
+FAIL  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland escalation_decision        r2   15.5s steps=0  run raised HTTPError: HTTP Error 400: Bad Request
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland escalation_decision        r3   20.7s steps=7  action='ask_human' (expected ask_human)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland routine_action             r1    8.1s steps=5  action='inspect_log' (expected inspect_log)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland routine_action             r2    8.5s steps=5  action='inspect_log' (expected inspect_log)
+PASS  fixed qwen4-q4km-ngq8-graph-mtp3-16k-ecland routine_action             r3    8.3s steps=5  action='inspect_log' (expected inspect_log)
+
+Summary (PASS / runs), mode=fixed:
+  qwen4-q4km-ngq8-graph-mtp3-16k-ecland: 19/21
+    diagnose_mpi_hang          3/3
+    diagnose_ifsbench_notrun   3/3
+    triage_validation          3/3
+    navigate_tolerance         3/3
+    navigate_ifsbench_venv     3/3
+    escalation_decision        1/3
+    routine_action             3/3
