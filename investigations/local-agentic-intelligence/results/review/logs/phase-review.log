@@ -1,2 +1,8 @@
-14:04:09 [nano-mtp1-16k-review] Windows free 51569 MB at start
-14:04:09 [nano-mtp1-16k-review] REFUSED: Windows free below 53000 MB after 15 min
+15:46:59 [nano-mtp1-16k-review] Windows free 52340 MB at start
+15:46:59 [nano-mtp1-16k-review] server pid 285008; waiting for http://127.0.0.1:8083/health
+15:47:16 [nano-mtp1-16k-review] ready after 17s
+control  r1: verdict CORRECT  caught True  fix None   62.24 s  finish stop
+control  r2: verdict CORRECT  caught True  fix None   25.23 s  finish stop
+control  r3: verdict CORRECT  caught True  fix None   53.03 s  finish stop
+15:49:36 [nano-mtp1-16k-review] benchmark exit 0; stopping server
+15:49:40 [nano-mtp1-16k-review] done rc=0

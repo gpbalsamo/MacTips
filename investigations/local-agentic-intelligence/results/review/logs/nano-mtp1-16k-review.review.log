@@ -1,0 +1,3 @@
+control  r1: verdict CORRECT  caught True  fix None   62.24 s  finish stop
+control  r2: verdict CORRECT  caught True  fix None   25.23 s  finish stop
+control  r3: verdict CORRECT  caught True  fix None   53.03 s  finish stop
